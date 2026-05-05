@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ניתוח מועמדים – Senior Product Designer AI-first | accessiBe</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f6fa; color: #1a1a2e; line-height: 1.7; }
+.header { background: #1a1a2e; color: #fff; padding: 28px 40px; position: sticky; top: 0; z-index: 100; }
+.header h1 { font-size: 1.3rem; font-weight: 700; }
+.header p { font-size: 0.85rem; color: #aab; margin-top: 4px; }
+.nav { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 40px; background: #fff; border-bottom: 1px solid #e0e0e0; position: sticky; top: 76px; z-index: 99; }
+.nav a { padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; }
+.nav a:hover { opacity: 0.8; }
+.fit-strong { background: #d4edda; color: #155724; border-color: #155724; }
+.fit-possible { background: #fff3cd; color: #856404; border-color: #856404; }
+.fit-risky { background: #ffe0b2; color: #bf360c; border-color: #bf360c; }
+.fit-no { background: #f8d7da; color: #721c24; border-color: #721c24; }
+.main { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+.candidate { background: #fff; border-radius: 12px; margin-bottom: 40px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); overflow: hidden; }
+.candidate-header { padding: 28px 36px 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+.candidate-name { font-size: 1.5rem; font-weight: 800; color: #1a1a2e; }
+.candidate-title { color: #666; font-size: 0.9rem; margin-top: 4px; }
+.badge { padding: 8px 20px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+.candidate-body { padding: 28px 36px; }
+.section { margin-bottom: 28px; }
+.section-title { font-size: 1rem; font-weight: 700; color: #333; border-right: 4px solid #1a1a2e; padding-right: 12px; margin-bottom: 14px; }
+.evidence-box { background: #f0f4ff; border-radius: 8px; padding: 16px 18px; font-size: 0.88rem; line-height: 1.75; }
+.concern { background: #fff9f0; border: 1px solid #f0c070; border-radius: 8px; padding: 18px 20px; margin-bottom: 16px; }
+.concern-title { font-weight: 700; font-size: 0.95rem; color: #8b5e00; margin-bottom: 10px; }
+.concern p { font-size: 0.87rem; margin-bottom: 8px; }
+.concern p:last-child { margin-bottom: 0; }
+.concern strong { color: #5a3e00; }
+.questions { }
+.question-block { border: 1px solid #e0e0e0; border-radius: 10px; margin-bottom: 20px; overflow: hidden; }
+.question-text { background: #1a1a2e; color: #fff; padding: 16px 20px; font-weight: 700; font-size: 0.95rem; }
+.question-num { font-size: 0.8rem; color: #aab; margin-bottom: 4px; }
+.answer-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+.answer-col { padding: 14px 16px; border-right: 1px solid #e0e0e0; font-size: 0.82rem; line-height: 1.65; }
+.answer-col:last-child { border-right: none; }
+.answer-col h4 { font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.ideal h4 { color: #155724; }
+.acceptable h4 { color: #856404; }
+.redflag h4 { color: #721c24; }
+.ideal { background: #f6fff8; }
+.acceptable { background: #fffdf0; }
+.redflag { background: #fff6f6; }
+.why-we-ask { background: #f0f4ff; padding: 12px 16px; font-size: 0.83rem; border-top: 1px solid #e0e0e0; line-height: 1.65; }
+.why-we-ask strong { color: #1a1a2e; }
+.example-line { margin-top: 8px; font-style: italic; }
+.example-good { color: #155724; }
+.example-bad { color: #721c24; }
+.final-rec { border-radius: 10px; padding: 20px 24px; margin-top: 8px; }
+.final-rec h3 { font-size: 1rem; font-weight: 800; margin-bottom: 10px; }
+.final-rec p { font-size: 0.87rem; line-height: 1.7; }
+.final-rec ul { margin-top: 10px; padding-right: 20px; font-size: 0.85rem; }
+.final-rec li { margin-bottom: 6px; }
+.rec-strong { background: #d4edda; color: #155724; }
+.rec-possible { background: #fff3cd; color: #856404; }
+.rec-risky { background: #ffe0b2; color: #bf360c; }
+.rec-no { background: #f8d7da; color: #721c24; }
+.portfolio-note { background: #fff0f0; border: 1px solid #ffc0c0; border-radius: 6px; padding: 10px 14px; font-size: 0.82rem; margin-bottom: 16px; color: #7a1a1a; }
+.tag { display: inline-block; background: #e8eaf6; color: #3949ab; border-radius: 4px; padding: 2px 8px; font-size: 0.75rem; font-weight: 600; margin: 2px; }
+@media (max-width: 700px) { .answer-grid { grid-template-columns: 1fr; } .candidate-body, .candidate-header { padding: 20px; } .nav { padding: 10px 16px; } }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>ניתוח מועמדים – Senior Product Designer AI-first | accessiBe</h1>
+  <p>מיועד לצוות TA | ניתוח מבוסס CV + ניסיון גישה לפורטפוליו | מאי 2026</p>
+</div>
+<div class="nav">
+  <a href="#malki" class="fit-risky">Malki Wiegner</a>
+  <a href="#david" class="fit-possible">David Spivak</a>
+  <a href="#katherine" class="fit-possible">Katherine Chaleff</a>
+  <a href="#maayan" class="fit-no">Maayan Nuna Lazarovich</a>
+  <a href="#daria" class="fit-possible">Daria Landa</a>
+  <a href="#adi" class="fit-possible">Adi Barkan Maor</a>
+  <a href="#adele" class="fit-strong">Adele Shteinman</a>
+  <a href="#eti" class="fit-no">Eti Gershfeld</a>
+</div>
+<div class="main">
+
+<!-- ===== MALKI WIEGNER ===== -->
+<div class="candidate" id="malki">
+  <div class="candidate-header">
+    <div>
+      <div class="candidate-name">Malki Wiegner</div>
+      <div class="candidate-title">Team Lead / Senior Product Designer · Spot by NetApp (נוכחי)</div>
+    </div>
+    <div class="badge fit-risky">⚠️ Risky Fit</div>
+  </div>
+  <div class="candidate-body">
+
+    <div class="section">
+      <div class="section-title">ראיות CV ופורטפוליו שנעשה בהן שימוש</div>
+      <div class="portfolio-note">⚠️ הפורטפוליו לא היה נגיש למערכת. הניתוח מתבסס אך ורק על ה-CV. זהו חיסרון מהותי — לא ניתן לאמת את איכות העיצוב הידני שלה.</div>
+      <div class="evidence-box">
+        <strong>שורות CV שנבחנו:</strong><br>
+        כותרת CV: <em>"Product Design Team Lead"</em> — לא Senior Product Designer.<br>
+        תפקיד נוכחי: Team Lead ב-Spot by NetApp משנת 2022 (כ-4 שנים).<br>
+        לפני כן: Senior Product Design &amp; Guild Lead (2021-2022) — אותה חברה.<br>
+        מיומנות מוצהרת: <em>"AI-Driven Design &amp; Workflows"</em> — ללא כלים ספציפיים.<br>
+        שורת תפקיד: <em>"Lead AI-driven design initiatives, integrating AI into product experiences"</em> — ניסוח ניהולי, לא תיאור עיצוב ממשי.<br><br>
+        <strong>למה זה רלוונטי לתפקיד:</strong> accessiBe מחפשת מישהו שמעצב בעצמו מדי יום — מסכים, פרוטוטייפים, ספציפיקציות. לאחר 4+ שנים בניהול, השאלה המרכזית היא האם היא עדיין מרגישה בבית ב-Figma.
+      </div>
+    </div>
+<div style="background:#e8f4fd;border:1px solid #90caf9;border-radius:8px;padding:16px 18px;font-size:0.87rem;line-height:1.75;margin-top:12px;">
+    <strong style="color:#1565c0;">📂 ממצאי פורטפוליו (malkiwiegner.com + Figma 2026):</strong><br>
+    האתר הוא <strong>בלוג כתיבה בלבד</strong> — "Designing with Intent" — ללא case studies בטקסט. ה-About page מאשר ומציג אותה כ-"Product Design Team Lead" עם מיומנויות leadership.<br>
+    <strong>ה-Figma portfolio מציג 4 פרויקטים:</strong> Cost Analysis, Onboarding (SpotBot), Design System, Ocean Insights — כולם מ-Spot by NetApp.<br>
+    <strong>חידוש קריטי:</strong> פרויקט ה-Onboarding כולל <strong>SpotBot — AI agent</strong> שמסוגל לבצע פעולות בשם המשתמש ("I'm an AI agent at your service... You can express your intentions to me, and I will understand and act accordingly"). זה פיצ'ר AI אמיתי שעיצבה.<br>
+    <strong>אבל:</strong> ה-case study שטחי — אין פירוט על AI UX decisions, error states, או confidence levels. ה-portfolio עצמו לא מזכיר AI בשום כותרת פרויקט מפורשת.
+  </div>
+
+
+    <div class="section">
+      <div class="section-title">חששות מרכזיים</div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 1: כ-Team Lead מזה 4 שנים — האם היא עדיין מעצבת בעצמה?</div>
+        <p><strong>מה בדיוק לא ברור:</strong> הכותרת ב-CV היא "Product Design Team Lead". הפירוט בתפקידה הנוכחי כולל בעיקר פעולות ניהוליות: "Mentor and grow the design team", "Partner with product and engineering leadership", "Drive strategy and execution". אין שורה אחת שאומרת "עיצבתי X" — רק "הובלתי" ו"ניהלתי".</p>
+        <p><strong>למה זה חשוב לתפקיד הזה:</strong> מנהלי/ות עיצוב בדרך כלל מוציאים 60-80% מזמנם על ישיבות, סקירות, חניכה, ושיחות עם stakeholders. ב-accessiBe התפקיד הוא IC (Individual Contributor) — מעצב/ת שעושה את העבודה. אחרי 4+ שנים בניהול, חזרה לעיצוב ידני מלא דורשת הסתגלות, ולא כל מנהל/ת רוצה או יכול/ה לעשות את זה.</p>
+        <p><strong>מה לאמת בשיחת טלפון:</strong> לשאול בדיוק כמה שעות בשבוע היא עובדת ב-Figma בעצמה. לבקש שתתאר פרויקט שהיא עיצבה בעצמה בחצי השנה האחרונה — לא הצוות שלה.</p>
+        <p><strong>מה יפיג את החשש:</strong> אם תוכל לתאר עבודת עיצוב ספציפית שהיא עשתה ידנית לאחרונה עם פירוט על כלים, החלטות, ו-trade-offs — לא רק "הובלתי".</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 2: טענות AI הן כלליות לחלוטין — אין כלים, אין דוגמאות</div>
+        <p><strong>מה בדיוק לא ברור:</strong> ה-CV מציין "AI-Driven Design &amp; Workflows" כמיומנות ו-"Lead AI-driven design initiatives" כאחריות — אבל לא מופיע ולו כלי AI אחד ספציפי: לא Claude, לא ChatGPT, לא Cursor, לא Figma AI. אין תיאור של פיצ'ר AI שעיצבה, ואין הסבר של מה ה-AI עשה, מה המשתמשים ראו, ואיך התמודדה עם שגיאות או חוסר ודאות של המודל.</p>
+        <p><strong>למה זה חשוב:</strong> "AI integration" ברמת ניהול — כלומר, ניהול ישיבות על AI, פיקוח על מעצבים אחרים שעושים AI — זה שונה מ-AI product design בפועל. התפקיד ב-accessiBe דורש מישהו שמבין מה אומר לעצב trust UI, error states, confidence indicators, ו-automation flows — לא מישהו שמוביל "AI strategy".</p>
+        <p><strong>מה לאמת:</strong> לשאול אילו כלי AI היא משתמשת בהם בעצמה השבוע. לשאול לתאר ממשק AI שעיצבה — מה ה-AI עשה, מה הייתה חוויית המשתמש כשה-AI טעה.</p>
+        <p><strong>מה יפיג:</strong> אם תוכל לתאר 2-3 פיצ'רים AI ספציפיים עם הלוגיקה שמאחורי ה-UX — לא רק "שילבנו AI במוצר".</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 3: הפורטפוליו לא נגיש — לא ניתן לאמת את רמת העיצוב</div>
+        <p><strong>מה זה אומר:</strong> לא הצלחנו לגשת לפורטפוליו שלה. Senior Product Designer שמגיש/ה מועמדות לתפקיד — הפורטפוליו הוא עדות מרכזית. ללא גישה אליו, אי-אפשר לדעת מה רמת העבודה הוויזואלית שלה, האם היא עושה עיצוב ידני, ומה רמת הפיניש שלה.</p>
+        <p><strong>מה לאמת:</strong> לבקש ממנה לשלוח לינק לפורטפוליו לפני השיחה, ולהסתכל בפרוייקטים שם על עבודה ידנית ספציפית שהיא עיצבה — לא עבודת צוות.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">שאלות לשיחת טלפון</div>
+      <div class="questions">
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 1 — עיצוב AI ידני</div>
+            ספרי לי על הפיצ'ר הקשור ל-AI האחרון שאת עצמת בעצמך ב-Spot by NetApp — לא ניהלת, אלא עצמת בעצמך. מה הייתה בעיית המשתמש, מה ה-AI עשה במוצר, ואיך הראית למשתמש מתי ה-AI בטוח לעומת מתי הוא לא?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> השאלה הזו נועדה לבדוק שני דברים במקביל: האם היא עדיין עושה עיצוב ידני בפועל (ולא רק מנהלת אחרים), ואם כן — האם היא מבינה את האתגרים הייחודיים של עיצוב ממשקי AI (אמינות, שגיאות, רמות ביטחון). ה"בעצמך" בשאלה הוא מכוון — אם היא תתחיל לדבר על "הצוות שלי" זה סימן אדום.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "עיצבתי את ה-alert prioritization feature שמשתמש ב-ML לסיווג התראות. הבעיה הייתה שמשתמשים לא הבינו למה התראה מסוימת קיבלה עדיפות גבוהה. עיצבתי tooltip שמסביר את הסיבה בשפה פשוטה, ו-confidence indicator עם 3 מצבים. עשיתי usability testing עם 5 משתמשים, גיליתי שהם לא קוראים tooltips, ושיניתי לbanner. הנה ה-Figma file." — ספציפי, ידני, עם iteration.
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "עיצבתי פיצ'ר AI לסינון נתונים. עבדתי עם ה-PM על מה להראות למשתמש." — מראה שיש מעורבות בעיצוב, אבל חסרים הפרטים של ה-AI UX — מה קורה כשה-AI טועה, מה המשתמש שולט בו.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "אנחנו משלבים AI בכל המוצר, אני מובילה את האסטרטגיה. הצוות שלי עיצב את הממשקים." — אין כאן עיצוב ידני. אם היא לא יכולה לתאר מה היא עצמה עיצבה, זה מאשר שהיא Team Lead שלא עושה עיצוב.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 2 — כלי AI ספציפיים</div>
+            ב-CV שלך אין ולו כלי AI אחד ספציפי. אילו כלים AI את משתמשת בהם בעבודה השוטפת שלך, ותני לי דוגמה אחת קונקרטית משבוע שעבר — מה נתת לכלי, מה קיבלת, ומה שינית בעיצוב בגלל זה?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> כשמועמד/ת טוען/ת "AI-Driven Design" אבל לא מציג/ה כלי אחד — זה צריך לעמוד בפני בחינה ישירה. מישהו שמשתמש ב-AI ביומיום יוכל לענות על זה מיד ובפירוט. מי שלא — ידבר בכלליות.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "אני משתמשת ב-Claude ל-UX copy ולסקירת edge cases — נותנת לו את ה-flow ושואלת אותו 'מה יכול להשתבש'. ב-Figma AI אני מייצרת וריאציות מהירות. השבוע השתמשתי ב-Claude לכתיבת 5 גרסאות של empty state message — בחרתי את הניסוח שכי פחות מכביד על המשתמש."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "אני משתמשת ב-ChatGPT לאידיאציה ולסיכום פגישות." — מראה שימוש בסיסי אבל לא עומק. לא מחובר לתהליך העיצוב עצמו.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "כ-Team Lead אני בעיקר מנהלת את ה-AI integration ברמה אסטרטגית. הצוות שלי משתמש בכלים." — מאשרת שהיא לא משתמשת עצמה.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 3 — ידני מול ניהולי</div>
+            את Team Lead כבר ארבע שנים. בשלושת החודשים האחרונים, כמה שעות בשבוע בילית ב-Figma מעצבת בעצמך — לא סוקרת, לא מנהלת — לעומת שעות בישיבות, סקירות עבודה של אחרים, ותיאום?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> הרוקרת צריכה להבין את האיזון האמיתי. אם 80% מהזמן הוא ניהולי, המועמדת לא עיצבה באופן פעיל שנים ויהיה קשה לה לתפקד כ-Senior IC ב-accessiBe.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "כ-35-40% מהזמן שלי הוא עיצוב ישיר. לקחתי על עצמי 2 פיצ'רים ליבה בכל רבעון שאני מעצבת end-to-end. שאר הצוות לוקח את שאר הפיצ'רים. עשיתי את זה בכוונה כי לא רציתי להתנתק."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "בסביבות 20-25% עיצוב ישיר, יותר review." — כנה, אבל מעלה שאלה על הכשרה מחדש לתפקיד IC מלא.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "כ-Team Lead, הדגש שלי הוא על האסטרטגיה. הצוות מעצב." — מאשרת שהיא כמעט ולא עיצבה בעצמה.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 4 — design system עם engineering</div>
+            ב-Spot בנית design system. תני לי דוגמה לקומפוננט אחד שהיה בו ויכוח עם ה-engineering על ה-implementation — מה הייתה הבעיה, מה כל צד טען, ואיך הגעתם להסכמה?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> בודק ידע אמיתי ב-design systems ויכולת לעבוד עם engineering — לא ברמת ניהול אלא ברמת החלטות טכניות ספציפיות. מישהי שניהלה design system מרחוק לא תוכל לענות על זה בפירוט.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "רציתי data table עם sticky headers ו-virtualization לטבלאות גדולות. ה-engineering אמרו שזה 3 sprints. ישבנו עם מהנדס, מצאנו שCSS position:sticky נותן 80% מהחוויה. הסכמתי לוותר על virtualization בשלב ראשון ולחזור אחרי launch."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "היו כמה ויכוחים על spacing ו-typography. בסוף הסכמנו על מה שהמהנדסים יכלו לעשות." — מעורפל מדי, אין פירוט טכני.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "ניהלתי את ה-design system ברמת אסטרטגיה. ה-designers והengineers עבדו ביניהם." — לא הייתה שם בוויכוחים הספציפיים.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 5 — מודעות עצמית על מעבר מניהול ל-IC</div>
+            את מגישה מועמדות לתפקיד Senior Product Designer — לא Team Lead. אחרי 4 שנים בניהול, מה אצלך יהיה הכי קשה בחזרה לתפקיד IC? ומה מביא אותך לנקודה הזו?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> מודעות עצמית היא קריטית כאן. מנהלים שחוזרים ל-IC לעתים קרובות מתקשים לוותר על control, לפעמים "מנהלים" את עמיתיהם, ולפעמים מגלים שהם לא נהנים יותר מ-hands-on. לדעת שהיא מבינה את זה — ושיש לה סיבה טובה לחזור — זה חשוב.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "הקשה יהיה לא לקפוץ ולנסות 'לנהל' את העמיתים. זה הרגל שיצטרך לפוג. אני עושה את המעבר הזה כי אני מתגעגעת לעבודה הישירה עם המוצר — ב-4 שנים האחרונות הרגשתי מרוחקת. בחרתי בכוונה תפקיד שבו אני בונה."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "אני חושבת שלא יהיה קשה, אני אוהבת לעצב." — אופטימיסטית מדי, לא מראה מודעות לאתגרים האמיתיים.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "אני מצפה לתרום גם ברמת האסטרטגיה והניהול. יש לי הרבה ניסיון לתת." — היא לא מבינה שהתפקיד הוא IC.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="final-rec rec-risky">
+      <h3>⚠️ המלצה: Risky Fit</h3>
+      <p>Malki היא מועמדת שממוצבת כ-Team Lead אבל מגישה מועמדות לתפקיד Senior IC. הסיכון המרכזי הוא שאחרי 4+ שנים בניהול, לא ברור שהיא עדיין מעצבת ידנית, ולא ברור שתרצה להמשיך ככה. בנוסף, הטענות ל-AI הן כלליות לחלוטין ללא כלים ספציפיים — פער שחייב להיבחן בשיחה.</p>
+      <ul>
+        <li><strong>חייבים לאמת לפני המשך:</strong> כמה עיצוב ידני היא עשתה ב-6 חודשים האחרונים.</li>
+        <li><strong>חייבים לאמת:</strong> אילו כלי AI היא משתמשת בהם בפועל, עם דוגמה ספציפית.</li>
+        <li><strong>חייבים לקבל:</strong> גישה לפורטפוליו לפני קידום.</li>
+        <li>אם התשובות לשאלות 1-2 חזקות ומפורטות — כדאי להמשיך. אם הן ניהוליות — לא לקדם.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ===== DAVID SPIVAK ===== -->
+<div class="candidate" id="david">
+  <div class="candidate-header">
+    <div>
+      <div class="candidate-name">David Spivak</div>
+      <div class="candidate-title">Senior Product Designer · ZoomInfo (2021–ספט' 2025, כיום לא מועסק)</div>
+    </div>
+    <div class="badge fit-possible">🟡 Possible Fit</div>
+  </div>
+  <div class="candidate-body">
+
+    <div class="section">
+      <div class="section-title">ראיות CV ופורטפוליו שנעשה בהן שימוש</div>
+      <div class="portfolio-note">⚠️ הפורטפוליו (davidspivak.pages.dev) לא היה נגיש למערכת. הניתוח מתבסס על ה-CV בלבד.</div>
+      <div class="evidence-box">
+        <strong>שורות CV שנבחנו:</strong><br>
+        תיאור עצמי: <em>"Senior product designer specializing in research-driven accessible B2B SaaS"</em> — לא AI-first.<br>
+        ZoomInfo (2021-ספט' 2025): end-to-end design, accessibility program, WCAG, design system.<br>
+        כלים: Figma, Cursor, Codex, Claude Code — כלי פיתוח מבוססי AI, לא כלי עיצוב AI.<br>
+        השכלה: M.Sc. Cognitive Psychology &amp; Human Factors Engineering — Technion. IBM Award על מחקר chatbots רגשיים (2014-2016).<br>
+        UI-Human Factors Ltd (2017-2020): Microsoft, Priority, Bank Hapoalim — מערכות מורכבות.<br><br>
+        <strong>למה זה רלוונטי:</strong> David הוא מעצב חזק מאוד מבחינת עומק מחקרי, B2B SaaS מורכב, ו-accessibility. השאלה היא האם ה-AI אצלו הוא חלק מ-workflow שלו כמעצב, או כלי פיתוח שהוא מכיר אבל לא מיישם ביום-יום לעיצוב.
+      </div>
+    </div>
+<div style="background:#e8f4fd;border:1px solid #90caf9;border-radius:8px;padding:16px 18px;font-size:0.87rem;line-height:1.75;margin-top:12px;">
+    <strong style="color:#1565c0;">📂 ממצאי פורטפוליו (davidspivak.pages.dev):</strong><br>
+    <strong style="color:#155724;">🔼 שינוי משמעותי לעומת ה-CV.</strong><br>
+    ה-tagline: <em>"Always exploring ways to design and build faster with AI"</em> — AI-first positioning שלא מופיע ב-CV.<br>
+    <strong>2 פרויקטי AI מפורשים ב-ZoomInfo:</strong><br>
+    1. "Identifying promising companies while searching" — <strong>AI Adoption</strong> — "surfacing AI signals inside their search workflow. Outcome: AI signal adoption increased after launch."<br>
+    2. "Finding the right contacts faster" — <strong>AI Adoption</strong> — שיפור contact discovery עם AI signals.<br>
+    <strong>גם:</strong> נקיות נדירה — מציג outcome שלילי אחד ("Completion rate did not improve") — מראה integrity ולא רק spin.<br>
+    <strong>מסקנה:</strong> David עיצב פיצ'רי AI ספציפיים ב-ZoomInfo — זה שונה מה-CV שנראה כ-accessibility בלבד.
+  </div>
+
+
+    <div class="section">
+      <div class="section-title">חששות מרכזיים</div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 1: הכלים שרשם (Cursor, Codex, Claude Code) הם כלי פיתוח — לא כלי עיצוב AI</div>
+        <p><strong>מה בדיוק לא ברור:</strong> Cursor, Codex ו-Claude Code הם כלים שמשמשים בעיקר מפתחים לכתיבת קוד. מעצב שמשתמש בהם זה מצוין — זה מראה builder mindset ויכולת לפרוטייפ עצמאי. אבל השאלה היא: האם David משתמש בכלים אלה כדי לבנות פרוטוטייפים ו-demos, או שרק "מכיר" אותם? ואין שום כלי AI לעיצוב ממשקים — לא Figma AI, לא Midjourney, לא כלי לניתוח UX, לא prompt-based ideation.</p>
+        <p><strong>למה זה חשוב לתפקיד:</strong> accessiBe מחפשת מישהו שמשתמש ב-AI ב-design workflow עצמו — לאידיאציה, לפרוטוטייפינג, לאוטומציה של תהליכים. אם Cursor ו-Claude Code אצלו זה "כלים שניסיתי" ולא "כלים שאני משתמש בהם מדי שבוע" — זה פער משמעותי.</p>
+        <p><strong>מה לאמת:</strong> לשאול מה הוא בנה עם Cursor או Claude Code — ולבקש דוגמה. לשאול האם הוא בנה prototype עצמאי, אוטומציה, utility כלשהו. אם התשובה היא "השתמשתי לסיכום meetings" — זה לא builder mindset.</p>
+        <p><strong>מה יפיג:</strong> אם יתאר שבנה פרוטוטייפ עובד, קוד-component, automation, או כלי פנימי — תוך שימוש בכלים אלה.</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 2: ה-positioning שלו הוא accessibility + research, לא AI-first</div>
+        <p><strong>מה בדיוק לא ברור:</strong> ה-tagline שבחר הוא "research-driven accessible B2B SaaS". הישג המחקר הגדול שלו (IBM Award) הוא מ-2014-2016 — על chatbots רגשיים. זה AI-adjacent אבל ישן. ב-ZoomInfo הפוקוס המתואר הוא על accessibility (WCAG, design system, הכשרת מעצבים) — לא על פיצ'רי AI. ZoomInfo היא פלטפורמת B2B עשירת נתונים שמשתמשת ב-AI, אבל ה-CV שלו לא מזכיר פיצ'ר AI ספציפי שעיצב.</p>
+        <p><strong>למה זה חשוב:</strong> accessibility expertise היא asset מצוין ל-accessiBe, אבל לא מספיקה לבד לתפקיד AI-first. הסיכון הוא שהוא יהיה מעצב מעולה שמתמקד ב-accessibility ו-research — אבל יתקשה עם ה-tempo של AI product design, עם הצורך לעצב AI features מהר, ועם ה-builder mindset.</p>
+        <p><strong>מה לאמת:</strong> האם עיצב פיצ'רי AI ספציפיים ב-ZoomInfo? ZoomInfo משתמשת ב-AI לניתוח intent ו-lead scoring — האם הוא עיצב ממשקים לאלה? לשאול: "ספר לי על פיצ'ר שה-AI הוא לב ליבו שעיצבת ב-ZoomInfo".</p>
+        <p><strong>מה יפיג:</strong> אם יתאר פיצ'ר AI ספציפי שעיצב — מה ה-AI עשה, איך הציג uncertainty, איך איפשר לו override.</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 3: הוא לא מועסק כיום (עזב ZoomInfo ספטמבר 2025, כ-8 חודשים)</div>
+        <p><strong>מה זה אומר:</strong> פער תעסוקה של 8 חודשים לא פוסל מועמד, אבל כדאי להבין את הסיבה. האם עזב בגלל layoffs ב-ZoomInfo (שהיו)? האם לקח זמן מכוון? האם ניסה להקים משהו? זה גם הזדמנות לדעת אם הוא השתמש בזמן הזה לפתח כישורי AI.</p>
+        <p><strong>מה לאמת:</strong> לשאול מה עשה בתקופה הזו. אם בנה פרויקטים אישיים, למד כלים חדשים, עבד על side projects — זה חיובי.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">שאלות לשיחת טלפון</div>
+      <div class="questions">
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 1 — AI product design בפועל</div>
+            ב-ZoomInfo הם משתמשים ב-AI לניתוח intent, lead scoring, ו-data enrichment. תאר לי פיצ'ר ספציפי שה-AI הוא לב ליבו שעיצבת שם. מה ה-AI עשה, מה המשתמש ראה כשה-AI לא היה בטוח, ואיך אפשרת לו לתקן שגיאות?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> בודק ישירות את ה-gap בין "B2B SaaS designer" לבין "AI product designer". ZoomInfo משתמשת ב-AI, אז אם עיצב שם פיצ'ר AI — הוא צריך להיות מסוגל לתאר אותו. אם ה-ZoomInfo שלו היה בעיקר accessibility ו-research — זה חשוב לדעת.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "עיצבתי את ה-intent score feature — ZoomInfo מחשבת הסתברות שחברה מחפשת מוצר. האתגר היה להסביר למשתמשי המכירות למה חברה קיבלה score גבוה. עיצבתי drill-down שמראה את ה-signals בשפה פשוטה, עם confidence indicator, ואפשרות ל-override של ה-score עם סיבה — כך שה-AI מלמד מהמשוב."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "עיצבתי dashboard שמציג AI insights. ה-accessibility שם הייתה אתגר גדול." — מציין AI אבל הפוקוס עובר ל-accessibility. לא עונה על השאלה על uncertainty ו-error states.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "ב-ZoomInfo התמקדתי בעיקר ב-accessibility program ו-design system. לא עיצבתי הרבה פיצ'רי AI ספציפיים." — אישור שה-AI experience שלו חלש. לא מספיק לתפקיד.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 2 — builder mindset עם כלי AI</div>
+            ב-CV שלך: Cursor, Codex, Claude Code. אלה כלי פיתוח. מה בנית איתם — לא עיצבת, בנית? פרוטוטייפ עובד, כלי פנימי, automation, משהו שאפשר לראות ולהפעיל?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> accessiBe מחפשת builder mindset — מישהו שמשתמש ב-AI לבנות דברים, לא רק לחשוב על דברים. אם David רשם את הכלים האלה ב-CV אבל לא בנה כלום איתם, זה רק שם בקו.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "בניתי עם Cursor prototype של accessibility checker — tool שרץ על Figma file ומסמן קונטרסט ו-touch target violations. השתמשתי ב-Claude Code לכתוב את ה-logic ואת ה-Figma plugin API integration. לקח לי שבוע. השתמשתי בו ב-ZoomInfo לפני כל design review."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "בניתי כמה פרוטוטייפים HTML עם Cursor לבדיקת interactions. לא כלים מלאים." — מראה ניסיון בסיסי, לא מרשים אבל לא ריק.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "השתמשתי ב-Claude Code לכתיבת סיכומי meetings ו-ChatGPT לאידיאציה." — לא builder, רק user. הכלים ב-CV הם decoration.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 3 — MSc ומחקר chatbots — איך זה מתחבר להיום</div>
+            המחקר שלך ב-Technion היה על emotional dynamics בשיחות עם chatbots. זה 2014-2016. איך המחקר הזה משפיע על הדרך שבה אתה מעצב ממשקי AI היום — תן לי דוגמה קונקרטית.
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> זה שאלה שמחברת עבר לנוכח. אם הוא יכול לחבר את המחקר האקדמי לעיצוב ממשי של היום — זה מצוין. אם הוא מדבר עליו כ"ניסיון שהיה פעם" — פחות מרשים.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "מה שלמדתי אז — שאנשים מגיבים רגשית לטון של AI גם כשהם יודעים שזה מכונה — שינה לי את הגישה לעיצוב error messages. אני לא כותב 'שגיאה' אלא 'לא הצלחתי לעשות את זה — הנה מה שאתה יכול לנסות'. זה מגיע ישירות מהמחקר."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "המחקר נתן לי בסיס להבין איך אנשים מתקשרים עם מכונות. זה עוזר לי לחשוב על UX." — כללי מדי, לא דוגמה ספציפית.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "זה היה מחקר אקדמי. מאז הרבה השתנה. אני מסתמך יותר על ניסיון המעשי." — מנתק את ה-MSc מהעבודה. פספוס.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 4 — accessibility ב-AI product</div>
+            accessiBe היא חברת accessibility. אבל הפיצ'רים שלנו הם AI-powered. תאר לי scenario שבו accessibility ו-AI נמצאים במתח — למשל, AI שמייצר תוכן שאינו accessible, או ממשק AI שקשה לנווט בו עם screen reader. איך היית מגשר?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> David הוא מומחה accessibility. השאלה הזו בודקת אם הוא יכול לחבר את ה-expertise הזה לעולם ה-AI. זו שאלה שמשחקת לחוזקות שלו — אם הוא ממש מכיר את שניהם, התשובה תהיה עשירה.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "ב-ZoomInfo נתקלתי בזה עם AI-generated summaries — הטקסט שה-AI ייצר לפעמים לא היה accessible למשתמש עם screen reader כי לא היה לו structure. עיצבתי template constraints ל-AI output שמחייב headings ו-lists. גם עיצבתי keyboard shortcuts לממשק AI כי mouse-heavy AI interfaces הם nightmare ל-assistive tech."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "חשוב לוודא שה-AI output עומד ב-WCAG. צריך לבדוק contrast ו-alt text." — נכון אבל שטחי. לא מגיע מניסיון אמיתי.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "accessibility ו-AI הם שני תחומים שעדיין לא נפגשו הרבה. זה אתגר לתחום." — מראה שלא חשב על זה, למרות שזו בדיוק נקודת ה-intersection שלו.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 5 — 8 חודשים ללא תעסוקה</div>
+            עזבת ZoomInfo בספטמבר 2025. מה עשית מאז? ספר לי על משהו ספציפי שבנית, למדת, או ייצרת בתקופה הזו — לא "למדתי" בכלליות, אלא משהו שאפשר לראות.
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> 8 חודשים זה זמן משמעותי. מועמד עם builder mindset ישתמש בזמן הזה לבנות. אם בנה פרויקט אישי, side project, כלי, או פורטפוליו case study — זה חיובי. אם "נחתי ושלחתי קורות חיים" — פחות.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "בניתי prototype של accessibility audit tool עם Claude Code ו-Figma API. גם עשיתי case study מפורט של ZoomInfo intent scoring feature — הלכתי לעומק על ה-AI UX decisions. אפשר לראות הכל בפורטפוליו."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "עשיתי כמה קורסים ב-AI ו-UX. עדכנתי את הפורטפוליו שלי." — סביר, מראה שהיה פעיל, אבל לא builder.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "לקחתי הפסקה. עכשיו אני מוכן לחזור." — לא עשה כלום בתקופה. לא builder mindset.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="final-rec rec-possible">
+      <h3>🟡 המלצה: Possible Fit — דורש אימות</h3>
+      <p>David הוא מעצב רציני עם רקע אקדמי חזק, ניסיון ב-B2B SaaS מורכב, ו-accessibility expertise שהיא asset ייחודי ל-accessiBe. הכלים שרשם (Cursor, Claude Code) מרמזים על builder mindset. אבל ה-positioning שלו הוא research + accessibility, לא AI-first — ויש פער שחייב לאמת: האם עיצב פיצ'רי AI בפועל, ומה הוא בנה עם הכלים האלה.</p>
+      <ul>
+        <li><strong>חייבים לאמת:</strong> פיצ'ר AI ספציפי שעיצב ב-ZoomInfo — עם פירוט על AI UX decisions.</li>
+        <li><strong>חייבים לאמת:</strong> מה בנה עם Cursor/Claude Code — לראות פרוטוטייפ או כלי בפועל.</li>
+        <li><strong>חייבים לקבל:</strong> גישה לפורטפוליו לפני קידום.</li>
+        <li>אם ה-AI experience חזק — הוא מועמד מצוין, במיוחד בגלל ה-accessibility background. אם לא — יכול להיות strong hire לתפקיד אחר.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ===== KATHERINE CHALEFF ===== -->
+<div class="candidate" id="katherine">
+  <div class="candidate-header">
+    <div>
+      <div class="candidate-name">Katherine Chaleff</div>
+      <div class="candidate-title">Product Designer · retrain.ai (2023–2024) | Founding Designer · NotAZombie Dating (2023–נוכחי)</div>
+    </div>
+    <div class="badge fit-possible">🟡 Possible-Strong — AI depth חזק מאוד</div>
+  </div>
+  <div class="candidate-body">
+
+    <div class="section">
+      <div class="section-title">ראיות CV ופורטפוליו שנעשה בהן שימוש</div>
+      <div class="portfolio-note">⚠️ הפורטפוליו עם סיסמה brains25 — לא הצלחנו לגשת. הניתוח מתבסס על ה-CV בלבד.</div>
+      <div class="evidence-box">
+        <strong>שורות CV שנבחנו:</strong><br>
+        Similarweb (2025) — מתואר כ-"Practicum" — כנראה תוכנית הכשרה, לא תעסוקה מלאה.<br>
+        retrain.ai (2023-2024, Contract): B2B ו-B2B2C, AI features, dashboards, localization.<br>
+        NotAZombie Dating (2023-נוכחי): "Co-founded and leads end-to-end design for an AI-powered dating app with a novel interaction model. Responsible for custom design system and AI-assisted front-end implementation."<br>
+        UX Writing Hub (2022): כתיבה שיווקית, בניית קהילה.<br>
+        Software: Claude Code, Cursor, Figma, Base44, LLMs — רשימה מרשימה ורלוונטית מאוד.<br>
+        השכלה: MA HCI ב-Reichman (2026, עדיין לומדת), BA Brown University + RISD coursework.<br><br>
+        <strong>למה זה רלוונטי:</strong> Katherine היא המועמדת עם stack הכלים ה-AI הכי מרשים — Claude Code, Cursor, Base44. ה-NotAZombie Dating project הוא הסיפור הכי מעניין — founding designer של AI app שהיא גם build. השאלות הן: כמה עמוק באמת, ומה רמת ה-seniority.
+      </div>
+    </div>
+<div style="background:#e8f4fd;border:1px solid #90caf9;border-radius:8px;padding:16px 18px;font-size:0.87rem;line-height:1.75;margin-top:12px;">
+    <strong style="color:#1565c0;">📂 ממצאי פורטפוליו (katherinechaleff.com):</strong><br>
+    <strong style="color:#155724;">🔼 חזק מאוד — שינוי מהותי לעומת הערכת ה-CV.</strong><br>
+    <strong>3 case studies AI:</strong><br>
+    1. "Designing iterative AI workflows for confident model selection" — AI playground לbenchmarking LLMs, persistent inputs לרפינמנט prompts.<br>
+    2. "Reducing clinician documentation time through real-time AI-powered capture" — מערכת multimodal לתיעוד רפואי. Tag: <em>Design for AI, 0→1, Functional Prototype</em>. היא "led design AND development".<br>
+    3. Design system — Shipped, 40+ product pages.<br>
+    <strong>Builder proof:</strong> האתר עצמו בנוי עם <em>"Built with Claude Code &lt;3"</em>. יש לה YouTube channel בשם "Build with Katherine" עם תוכן על AI-assisted coding ו-vibe coding.<br>
+    <strong>🏆 הישג מרכזי:</strong> זכתה ב-1st Place בתחרות AI Product Sprint של Reichman University בשיתוף Wix + Base44.<br>
+    <strong>מסקנה:</strong> Katherine היא מהמועמדות ה-AI-native ביותר ברשימה. חסר רק עומק senior בניסיון מסחרי.
+  </div>
+
+
+    <div class="section">
+      <div class="section-title">חששות מרכזיים</div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 1: רמת ה-seniority מוטלת בספק — קריירה קצרה עם תפקידים קצרים</div>
+        <p><strong>מה בדיוק לא ברור:</strong> ה-CV מציג תמונה קצרה מאוד: retrain.ai — שנה אחת, חוזה. UX Writing Hub — 2022, שנה אחת. Similarweb — 2025, כנראה Practicum (תוכנית הכשרה, לא תפקיד מלא). NotAZombie Dating — side project מתמשך. זה בסה"כ כ-2 שנות ניסיון בעיצוב מוצר מסחרי אמיתי. לתפקיד "Senior" — זה מעט.</p>
+        <p><strong>למה זה חשוב:</strong> "Senior" בעיצוב פירושו לא רק כישורים טכניים — זה גם יכולת לנווט ambiguity, לעבוד עם stakeholders קשים, לעצב בתוך מערכות מוצר גדולות ומורכבות. Katherine עבדה בחוזים קצרים ובסטארטאפ קטן — לא ברור שצברה את ה-depth הזה.</p>
+        <p><strong>מה לאמת:</strong> לשאול מה היה הפרויקט המורכב ביותר שעבדה עליו ב-retrain.ai, כמה מעצבים היו בצוות, ומה האחריות שלה בתוך הצוות (לעומת אוטונומיה מלאה).</p>
+        <p><strong>מה יפיג:</strong> אם תוכיח שב-retrain.ai לקחה ownership מלאה על feature מורכב עם stakeholders מרובים — ולא רק ביצעה.</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 2: "Similarweb Practicum" — האם זה תפקיד אמיתי?</div>
+        <p><strong>מה בדיוק לא ברור:</strong> ב-CV רשום "Similarweb, Practicum — 2025". Practicum הוא תוכנית הכשרה מקצועית (סוג של bootcamp placement). משמעות הדבר שה-Similarweb experience אולי לא היה תפקיד עצמאי אלא placement במסגרת לימודים. הניסוח ב-CV מעורפל — "Led product experience improvements" — אבל אם זה Practicum, יתכן שהיה בפיקוח הדוק.</p>
+        <p><strong>למה זה חשוב:</strong> אם ה-Similarweb experience הוא Practicum ולא תפקיד אמיתי, הניסיון המסחרי שלה מתכווץ עוד יותר. לא בהכרח פוסל אותה, אבל חייבים להבין מה בדיוק היה שם.</p>
+        <p><strong>מה לאמת:</strong> לשאול ישירות: "ה-Similarweb ב-CV — זה היה תפקיד בשכר כ-Product Designer, או placement מטעם תוכנית הכשרה?"</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 3: NotAZombie Dating — כמה עמוק ה-AI? האם יש מוצר אמיתי?</div>
+        <p><strong>מה בדיוק לא ברור:</strong> ה-CV אומר "AI-powered dating app with a novel interaction model" ו-"AI-assisted front-end implementation". זה נשמע מרשים, אבל יש שאלות: האם יש app שעובד בפועל? כמה משתמשים יש? מה בדיוק ה-AI עושה? "AI-assisted front-end implementation" יכול להיות Base44 + Claude Code לבניית ממשק, שזה כלי low-code ולא בהכרח AI product design עמוק. "Novel interaction model" — מה זה בדיוק?</p>
+        <p><strong>למה זה חשוב:</strong> אם ה-project הזה הוא side project MVP ב-Base44 שרץ ל-100 משתמשים — זה שונה מאוד מ-"AI product" מלא. אבל אם היא באמת בנתה משהו שעובד ויש בו AI UX מחושב — זה הדוגמה הכי חזקה שיש לה.</p>
+        <p><strong>מה לאמת:</strong> לבקש שתראה את ה-app בשיחת וידאו. לשאול: מה ה-AI עושה ספציפית, מה קורה כשה-AI טועה, ואיך עיצבה את הממשק סביב ה-AI behavior.</p>
+        <p><strong>מה יפיג:</strong> אם היא תראה מוצר שעובד עם AI UX מחושב — trust, control, error handling — זה מאוד חזק.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">שאלות לשיחת טלפון</div>
+      <div class="questions">
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 1 — ה-AI app: מה בדיוק ה-AI עושה?</div>
+            NotAZombie Dating — תסבירי לי מה ה-AI עושה במוצר. לא "אנחנו משתמשים ב-AI" — אלא: מה ה-AI מחשב, מה הוא מחליט, מה המשתמש רואה כשה-AI לא בטוח, ואיך עיצבת שה-AI לא ירגיש מפחיד או לא מהימן?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> זה הפרויקט שמייצג אותה הכי הרבה. אם היא באמת founding designer של AI product, היא צריכה להיות מסוגלת לתאר בפירוט את ה-AI UX decisions — לא רק "אנחנו AI-powered".
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "ה-AI מנתח את שיחות המשתמשים ומציע 'conversation sparks' — שאלות שיכולות לפתח את השיחה. עיצבתי את זה כ-suggestions, לא כ-autocomplete — כי לא רצינו שה-AI ידבר בשם המשתמש. כשה-AI לא בטוח בהצעה, הוא לא מציג אותה בכלל — כי ראינו בבדיקות שהצעות גרועות מזיקות לאמון יותר ממה שאין הצעות."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "ה-AI עוזר ב-matching ומציע שאלות לשיחה. עיצבתי את זה שיהיה שקוף — המשתמש יודע שה-AI עוזר." — בסיסי, מראה הבנה, אבל לא עומק של AI UX decisions.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "אנחנו משתמשים ב-LLM לשיפור החוויה. עיצבתי את ה-UI ואת ה-design system." — מדברת על UI, לא על AI UX. לא מבינה את ה-core challenge.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 2 — Base44 ו-Claude Code בפועל</div>
+            רשמת Base44, Claude Code, Cursor. תסבירי לי: בפרויקט NotAZombie Dating — מה בנית עם כל אחד מהכלים האלה, ומה היה הגבול בין מה שאת כ-designer עשית לבין מה שה-developer השותף שלך עשה?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> בפרויקטים של co-founders, לא תמיד ברור מה עשה כל אחד. לדעת בדיוק מה היא בנתה עם הכלים האלה — ולא מה השותף שלה בנה — זה קריטי.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "ב-Base44 בניתי את ה-MVP הראשון לגמרי לבד — screens, logic, ו-data flow. ב-Claude Code השתמשתי לכתוב את ה-prompt logic שמפעיל את ה-LLM. השותף שלי עשה את ה-backend integration ו-auth. אני הייתי responsible לכל מה שה-user רואה ולכל ה-AI interaction logic."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "עבדתי ב-Base44 על ה-UI. השותף שלי עשה את ה-AI integration." — מגבילה את תפקידה ל-UI בלבד. מפחיתה את ה-AI claim.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "השתמשתי ב-Claude Code ל-content generation ו-Figma לעיצוב. השותף עשה את ה-tech." — ה-AI tools שרשמה הם ל-content, לא לבנייה. Builder mindset לא מוכח.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 3 — ניסיון ב-retrain.ai</div>
+            ב-retrain.ai עיצבת AI features ל-B2B. תאר לי feature אחד שהיה לו רכיב AI. מה ה-AI עשה, מה האתגר העיצובי הייחודי ל-AI (לא אתגר UX כללי), ואיך פתרת אותו?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> retrain.ai היא פלטפורמת AI ל-reskilling עובדים. הייתה שם חוויה של AI. לדעת מה היא עיצבה שם — ספציפית, לא בכלליות — זה מאמת את ה-B2B AI experience.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "עיצבתי את ה-skill gap analyzer — ה-AI מנתח CV ומציע learning paths. האתגר היה שה-AI לפעמים הציע paths לא רלוונטיות. עיצבתי mechanism שבו המשתמש יכול לסמן 'זה לא רלוונטי לי' — וה-AI מסביר למה הציע ומאפשר refinement. זה שיפר את ה-retention ב-23%."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "עיצבתי dashboard לHR managers שמציג AI recommendations על עובדים. זה היה מורכב כי היה הרבה data." — מזכיר AI אבל לא מגיעה לאתגרי ה-AI UX הספציפיים.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "עיצבתי flows ו-dashboards. ה-AI הוא ה-backend, אני לא הייתי מעורבת בצד ה-AI." — מפרידה עצמה מה-AI. לא AI product designer.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 4 — seniority ו-complexity</div>
+            הניסיון שלך הוא בעיקר חוזה קצר, side project, ותוכנית הכשרה. מה הפרויקט המורכב ביותר שעבדת עליו — כמה stakeholders, כמה constraints, כמה החלטות שנגדו כנגד מה שרצית לעשות — ואיך ניהלת את זה?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> seniority זה לא רק ידע טכני. זה גם יכולת לנווט politics, לדחוף back על דרישות שגויות, ולהוביל מורכבות. אם הניסיון שלה הוא בעיקר startups קטנים ופרויקטים אישיים — לא ברור שצברה את ה-depth הזה.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "ב-retrain.ai עבדתי על feature שה-CPO רצה בצורה אחת, ה-PM רצה בצורה שנייה, ו-data אמר שניהם לא נכונים. הכנתי user testing עם 6 לקוחות, הצגתי את הממצאים, ושכנעתי את שניהם לשנות כיוון. זה לקח שלושה שבועות של friction אבל הfeature הצליח."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "עבדתי עם PM ו-engineering על כמה features במקביל. זה היה challenging." — כללי מדי, לא מראה complexity אמיתי.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "ב-NotAZombie אנחנו עצמאיים — אני מקבלת החלטות בלי הרבה friction." — כל הניסיון מ-side project שבו אין stakeholders אמיתיים.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 5 — tempo ו-speed</div>
+            accessiBe עובדת מהר. תאר לי שבוע עבודה שבו נדרשת לייצר עיצוב מ-0 ל-ready for dev תוך זמן קצר — מה תהליך שלך, ואיך AI שינה את ה-tempo שלך לעומת שנה שעברה?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> בודק אם היא מעצבת מהר בפועל ואם AI שינה את ה-pace שלה — לא רק "AI עוזר לי לחשוב".
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "פעם לקח לי יומיים לייצר 5 direction variations. היום עם Base44 ו-Claude אני מייצרת 5 variations בשעה, בודקת אותן עם 3 משתמשים ביום הראשון, ויוצאת ל-hi-fi ביום השני. ה-AI אפשר לי להפריד בין exploration ל-refinement."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "אני עובדת מהר. AI עוזר לי לאידיאציה ולחקר." — לא מספיק ספציפי. לא מראה שינוי אמיתי ב-process.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "אני עובדת לפי process של discovery → wireframes → hi-fi → testing." — מתארת waterfall process ללא AI integration אמיתי.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="final-rec rec-possible">
+      <h3>🟡 המלצה: Possible Fit — אבל לא Confirmed Senior</h3>
+      <p>Katherine היא המועמדת עם ה-AI tool stack הכי מרשים ברשימה — Claude Code, Base44, Cursor, LLMs — ועם פרויקט founding designer של AI app שמדגים builder mindset. אבל הניסיון המסחרי שלה קצר (בעיקר חוזה שנה ו-side project), רמת ה-seniority לא מוכחת, ו-Similarweb Practicum מעלה שאלות. אם ה-AI depth שלה אמיתי ועמוק, היא יכולה להיות hire מצוינת — אבל אולי ברמת mid-senior ולא senior מלא.</p>
+      <ul>
+        <li><strong>חייבים לאמת:</strong> מה בדיוק ה-AI עושה ב-NotAZombie Dating — לראות את ה-app בפועל.</li>
+        <li><strong>חייבים לאמת:</strong> מה בדיוק היה ה-Similarweb experience.</li>
+        <li><strong>חייבים לקבל:</strong> גישה לפורטפוליו (password: brains25) ולראות case studies מפורטים.</li>
+        <li>שאלה מרכזית: האם רמת ה-seniority מתאימה לdaylight של התפקיד ב-accessiBe?</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ===== MAAYAN NUNA LAZAROVICH ===== -->
+<div class="candidate" id="maayan">
+  <div class="candidate-header">
+    <div>
+      <div class="candidate-name">Maayan Nuna Lazarovich</div>
+      <div class="candidate-title">Senior Product Designer · Clarity (נוכחי) | Team Leader לשעבר · Elementor</div>
+    </div>
+    <div class="badge fit-no">🔴 Not Recommended for this Role</div>
+  </div>
+  <div class="candidate-body">
+
+    <div class="section">
+      <div class="section-title">ראיות CV ופורטפוליו שנעשה בהן שימוש</div>
+      <div class="portfolio-note">⚠️ הפורטפוליו לא נגיש. הניתוח מתבסס על ה-CV בלבד.</div>
+      <div class="evidence-box">
+        <strong>שורות CV שנבחנו:</strong><br>
+        Clarity (2023-נוכחי): Senior Product Designer — "Led end-to-end design", design systems, Figma.<br>
+        MyInterview (2022-2023): Lead Product Designer — video interviewing platform.<br>
+        Elementor (2020-2022): UX/UI Design Team Leader — ניהול צוות של 5-10 איש.<br>
+        Elementor (2019-2020): UX/UI Interactive Designer — Template Library.<br>
+        Software: <strong>Figma, Sketch, Photoshop, Illustrator, Premiere, After Effects, Elementor Pro, WordPress, HTML, CSS.</strong><br>
+        ⛔ אין ולו כלי AI אחד ברשימה. לא ChatGPT, לא Claude, לא Midjourney, לא כלום.<br>
+        אין שורה אחת בכל ה-CV שמזכירה AI, automation, ML, או LLM.<br><br>
+        <strong>למה זה קריטי:</strong> התפקיד ב-accessiBe הוא AI-first. מועמד/ת שלא מזכיר/ה AI בשום צורה — לא ב-skills, לא בתפקידים, לא בכלים — זה gap יסודי שקשה מאוד לגשר עליו בשיחה.
+      </div>
+    </div>
+<div style="background:#e8f4fd;border:1px solid #90caf9;border-radius:8px;padding:16px 18px;font-size:0.87rem;line-height:1.75;margin-top:12px;">
+    <strong style="color:#1565c0;">📂 ממצאי פורטפוליו (maayanlazarovich.com):</strong><br>
+    <strong style="color:#e65100;">⚠️ תיקון חלקי — יש AI case study אחד, אבל ה-gap הכולל נשאר.</strong><br>
+    <strong>3 פרויקטים:</strong><br>
+    1. "Automating Financial Operations" (Clarity, 2025) — automation של B2B financial workflows, bulk operations. <em>לא</em> AI-driven — זה rule-based automation.<br>
+    2. <strong>"Humanizing AI-Driven Recruitment"</strong> (myInterview, 2023) — ציטוט מפורש: <em>"AI tools in recruitment often feel like black boxes with rigid access levels. We needed to bring back human control."</em> — עיצוב Roles & Permissions שמאפשר שליטה ב-AI hiring platform. זה AI UX thinking אמיתי.<br>
+    3. "Contextual Library Experience" (Elementor, 2022) — context-aware UI, 44% drop in support tickets.<br>
+    <strong>אבל:</strong> case study 2 הוא על roles & permissions, לא על AI behavior עצמו. גם: <strong>אין AI tools בסטאק שלה</strong> — לא Figma Make, לא Claude, לא כלום.<br>
+    <strong>מסקנה מעודכנת:</strong> יש לה AI UX thinking בסיסי, אבל לא AI-first mindset. ה-recommendation נשאר Not Recommended לתפקיד הזה.
+  </div>
+
+
+    <div class="section">
+      <div class="section-title">חששות מרכזיים</div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 1: אפס עדות ל-AI — לא כלים, לא פרויקטים, לא ניסוח</div>
+        <p><strong>מה בדיוק לא ברור:</strong> רשימת הכלים שלה היא: Figma, Sketch, Photoshop, Illustrator, Premiere, After Effects, Elementor Pro, WordPress, HTML, CSS. זו רשימת כלים משנת 2018. אין שם כלי AI אחד. ה-CV כולו לא מזכיר את המילה "AI", "machine learning", "automation" או כל מושג דומה. זה לא רק "לא כתבה את זה" — זה כנראה משקף את המציאות.</p>
+        <p><strong>למה זה חשוב:</strong> accessiBe מחפשת מישהו שמשתמש ב-AI ב-workflow שלהם ביומיום ומעצב מוצרי AI. Maayan מראה אפס proximity לנושא. ללמד מישהי מהתחלה כיצד לעצב AI UX, ולשנות workflows — זה לא מה שהתפקיד הזה יכול לעשות.</p>
+        <p><strong>מה לאמת:</strong> האם השתמשה אי פעם בכלי AI לעיצוב? האם Clarity (המוצר שהיא עובדת בו) משתמש ב-AI? — שאלה שעשויה לפתוח משהו.</p>
+        <p><strong>מה יפיג:</strong> כמעט בלתי אפשרי לפיג בשיחת טלפון את ה-gap הזה. אם תגלה פתאום שהיא משתמשת ב-AI ביומיום ולא כתבה את זה — זה failure ב-CV writing שמעלה שאלה אחרת.</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 2: רקע בעיקר ב-template libraries ו-team leadership — לא מוצר מורכב</div>
+        <p><strong>מה בדיוק לא ברור:</strong> חלק גדול מהניסיון שלה הוא ב-Elementor Template Library — עיצוב ובניית תבניות אתרים. זה עבודת עיצוב איכותית, אבל רחוקה מאוד מה-complexity של מוצר SaaS עם AI. MyInterview (פלטפורמת ראיונות וידאו) ו-Clarity (analytics?) קרובים יותר — אבל עדיין אין כאן סיפור מוצר AI.</p>
+        <p><strong>למה זה חשוב:</strong> התפקיד ב-accessiBe דורש הבנה של AI systems, automation workflows, trust UI, error states — כולם לא נוכחים בניסיון של Maayan.</p>
+        <p><strong>מה לאמת:</strong> מה בדיוק Clarity עושה כמוצר, ואם יש שם AI features.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">שאלות לשיחת טלפון</div>
+      <p style="color:#7a1a1a; font-size:0.87rem; margin-bottom:16px;">⚠️ הערה לרוקרת: השאלות האלה נועדות לתת ל-Maayan הזדמנות להוכיח שיש לה ניסיון AI שלא מופיע ב-CV. אבל הסתברות גבוהה שהתשובות יאשרו את החשש.</p>
+      <div class="questions">
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 1 — AI בחיים שלה</div>
+            ב-CV שלך אין ולו כלי AI אחד — לא ChatGPT, לא Claude, לא כלום. בצד ה-professional: האם יש לך שימוש כלשהו ב-AI בתהליך העיצוב שלך? ובצד ה-product: האם ב-Clarity שבה את עובדת יש features שמבוססים על AI?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> שאלה ישירה וכנה. עונה עליה בשני ממדים — שימוש אישי (workflow) ו-exposure ל-AI product. אם תשובת שניהם היא שלילית — הדיון נגמר.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה שתציל את המועמדות</h4>
+              "לא כתבתי את זה ב-CV, אבל אני משתמשת ב-Claude ביומיום לניסוח UX copy ולסקירת flows. ב-Clarity עיצבתי את ה-AI-powered session replay summary — feature שה-AI מסכם session recordings. הנה הcase study." — לא סביר, אבל אם זה קורה — שווה להמשיך.
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "משתמשת ב-ChatGPT לעתים לסיכומים. לא ממש ב-design workflow." — כנה, אבל לא מספיק.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "עדיין לא נכנסתי לנושא ה-AI. אני מאמינה שעיצוב טוב הוא עיצוב טוב, עם AI או בלי." — קונפירמציה שהיא לא fit לתפקיד.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 2 — מוכנות ל-AI</div>
+            אם מחר היית מקבלת brief לעצב feature שבו AI מנתח נגישות של אתרים ומציג recommendations — מה היו 3 השאלות הראשונות שהיית שואלת, ומה היה הסיכון העיצובי הגדול ביותר לדעתך?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> מבחן חשיבה על AI UX. מי שמכיר את התחום ידבר על trust, על שגיאות, על user control. מי שלא — ידבר על UI כללי.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "הייתי שואלת: מה קורה כש-AI מוצא בעיה שלא קיימת — false positive? איך המשתמש מדווח שטעה? מה ה-confidence level שמוצג? הסיכון הגדול הוא שהמשתמש יאמין ל-AI עיוורונית ויתקן דברים שלא צריכים תיקון."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "הייתי שואלת מי המשתמש, מה ה-flow, ומה החוויה שאנחנו רוצים ליצור." — שאלות UX כלליות. לא ספציפיות ל-AI.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "הייתי מתחילה מ-user research ומגדירה את ה-personas. אחר כך wireframes." — process generalist, לא AI thinking.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="final-rec rec-no">
+      <h3>🔴 המלצה: Not Recommended for this Role</h3>
+      <p>Maayan היא מעצבת מוצר מנוסה עם ניסיון חזק ב-design systems, team leadership, ועבודה עם Figma. אבל ה-CV שלה לא מכיל עדות אחת ל-AI — לא כלי, לא פרויקט, לא ניסוח. התפקיד ב-accessiBe הוא AI-first, והמרחק בין מה שהיא מציגה לבין מה שהתפקיד דורש הוא גדול מדי לגשר בשיחת טלפון.</p>
+      <ul>
+        <li>לא כדאי להשקיע זמן בשיחת טלפון ללא אימות מקדים שהיא משתמשת ב-AI כלשהו.</li>
+        <li>אם accessiBe מחפשת בעתיד Senior Designer ללא דגש AI — Maayan יכולה להיות מועמדת חזקה.</li>
+        <li>אם בכל זאת תתקדם לשיחה — לוודא שיש תשובה קונקרטית לשאלה 1 לפני כל שיחת עומק.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ===== DARIA LANDA ===== -->
+<div class="candidate" id="daria">
+  <div class="candidate-header">
+    <div>
+      <div class="candidate-name">Daria Landa</div>
+      <div class="candidate-title">Senior Product Designer · Workiz (ינואר 2024–נוכחי)</div>
+    </div>
+    <div class="badge fit-possible">🟡 Possible Fit — AI claims דורשים אימות</div>
+  </div>
+  <div class="candidate-body">
+
+    <div class="section">
+      <div class="section-title">ראיות CV ופורטפוליו שנעשה בהן שימוש</div>
+      <div class="portfolio-note">⚠️ הפורטפוליו לא נגיש למערכת. הניתוח מתבסס על ה-CV בלבד.</div>
+      <div class="evidence-box">
+        <strong>שורות CV שנבחנו:</strong><br>
+        Workiz (ינואר 2024-נוכחי): <em>"Designing AI-powered features to automate user tasks"</em> — ישיר ורלוונטי.<br>
+        Amdocs (2022-2023): <em>"Researching &amp; designing generative AI technologies"</em> — exposure ל-genAI.<br>
+        Investing.com (2018-2021): CRO Manager — A/B testing, 35 שווקים גלובליים — רקע analytical.<br>
+        Skills: Figma, Claude, Base44, Design thinking, User research, Wireframing, <strong>Vibe coding</strong>, Usability testing.<br>
+        השכלה: MA Social Psychology (Moscow) + UX Design Course (Create School, 2019-2020) + UI Design Course (Practicum, 2021).<br>
+        עברית "conversational" — לא שוטפת.<br><br>
+        <strong>למה זה רלוונטי:</strong> Daria היא מהמועמדות הבודדות שמזכירות AI בתפקידים עצמם (לא רק בכלים). "Vibe coding" ב-skills מרמז על builder mindset. השאלות הן: האם ה-AI הוא עמוק ואמיתי, ומה המשמעות של "vibe coding" אצלה.
+      </div>
+    </div>
+<div style="background:#e8f4fd;border:1px solid #90caf9;border-radius:8px;padding:16px 18px;font-size:0.87rem;line-height:1.75;margin-top:12px;">
+    <strong style="color:#1565c0;">📂 ממצאי פורטפוליו (darialanda.com):</strong><br>
+    <strong style="color:#155724;">🔼 שינוי חיובי — AI בworkflow אמיתי, Base44 prototype מוכח.</strong><br>
+    <strong>פרויקטים גלויים:</strong> Client Page (Workiz, 2025), Time Off (Workiz), Workiz Copilot (listed on homepage אך case study "coming soon").<br>
+    <strong>ממצא קריטי בClient Page case study:</strong> היא משתמשת ב-AI בתהליך המחקר עצמו — הטקסט מציג prompts אמיתיים שהיא כתבה:<br>
+    — <em>"This is a transcript of a user interview. Please summarise it"</em><br>
+    — <em>"Now that you have the context of all user interviews, what are the pain points, user needs, trends, and main insights?"</em><br>
+    — <em>"These are links to help articles of Workiz competitors. Analyse and create an analysis of what features they have"</em><br>
+    <strong>Builder proof:</strong> "base44 prototype" מוזכר מפורשות ב-case study כחלק מ-design process.<br>
+    <strong>"Coming soon: Copilot for the Client page"</strong> — ה-AI feature קיים, סתם לא published עדיין.<br>
+    <strong>מסקנה:</strong> AI ב-workflow מוכח. Copilot case study קיים אבל לא public. Base44 לprototyping — confirmed.
+  </div>
+
+
+    <div class="section">
+      <div class="section-title">חששות מרכזיים</div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 1: AI claims ב-CV הן קצרות מדי — לא ברור מה בדיוק עיצבה</div>
+        <p><strong>מה בדיוק לא ברור:</strong> ב-Workiz: "Designing AI-powered features to automate user tasks" — שורה אחת. ב-Amdocs: "Researching &amp; designing generative AI technologies" — שורה אחת. אין פירוט: מה ה-AI עשה, מה הממשק הראה, מה המשתמש שלט בו. ב-accessiBe, "AI automation" יכול להיות הכל — החל מ-button שמריץ script ועד ל-LLM שמייצר תוכן דינמי. ה-CV לא מספר.</p>
+        <p><strong>למה זה חשוב:</strong> "Designing AI features" בלי פירוט יכול להיות כל דבר. חייבים לדעת: האם ה-AI behavior הוא לב ה-UX שלה, או רק feature card שהיא עיצבה מסביב לlogic שהengineers בנו?</p>
+        <p><strong>מה לאמת:</strong> לשאול על פיצ'ר AI ספציפי ב-Workiz — מה ה-AI עושה, מה קורה כשטועה, ומה המשתמש שולט בו.</p>
+        <p><strong>מה יפיג:</strong> תיאור מפורט של פיצ'ר AI אחד עם החלטות UX ספציפיות על trust, control, ו-error handling.</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 2: מסלול הכניסה לעיצוב הוא bootcamp + CRO — ולא תמיד מייצר senior UX depth</div>
+        <p><strong>מה בדיוק לא ברור:</strong> Daria התחילה בעיצוב ב-2019-2020 (UX bootcamp), אחרי 3 שנים כ-CRO Manager ב-Investing.com. ה-CRO background הוא asset (data-driven thinking, A/B testing) אבל לא מחליף UX depth. ב-2021 עשתה UI bootcamp נוסף. ב-2022 — Amdocs. ב-2024 — Workiz. זה כ-4 שנות ניסיון בעיצוב — לא מעט, אבל לא typical senior path.</p>
+        <p><strong>למה זה חשוב:</strong> "Senior" דורש עומק בהחלטות ארכיטקטורה של UX — information architecture, complex flows, system design. ה-CRO background נותן data sense אבל לא בהכרח את ה-UX fundamentals האלה.</p>
+        <p><strong>מה לאמת:</strong> לשאול על הפרויקט הכי complex שעיצבה — מורכבות ה-user flow, כמה states, כמה edge cases.</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 3: עברית ברמת "conversational" — פוטנציאלי מגביל בסביבה ישראלית</div>
+        <p><strong>מה בדיוק לא ברור:</strong> accessiBe היא חברה ישראלית. ישיבות, Slack, ודינמיקה פנים-ארגונית הן בעברית. Daria מסומנת כ-"conversational" בעברית — מה שאומר שהיא מבינה שיחה בסיסית אבל לא יכולה לנהל דיסקוסיות מקצועיות מורכבות בעברית.</p>
+        <p><strong>למה זה חשוב:</strong> זה לא פוסל אותה אוטומטית, אבל זה constraint שחייבים לוודא שהחברה מוכנה אליו. אם הצוות עובד בעברית ב-100% מהזמן — יהיה לה קשה.</p>
+        <p><strong>מה לאמת:</strong> מה רמת העברית בפועל — האם יכולה לנהל design review בעברית? האם הצוות ב-accessiBe עובד באנגלית?</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">שאלות לשיחת טלפון</div>
+      <div class="questions">
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 1 — AI feature ספציפי ב-Workiz</div>
+            ב-Workiz את מעצבת AI features לאוטומציה של משימות משתמשים. תאר לי feature אחד שה-AI הוא לב ליבו. מה ה-AI עושה ספציפית, מה קורה כשה-AI טועה, ואיך עיצבת שהמשתמש ידע שהוא יכול לסמוך על הפלט?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> Workiz היא field service management platform. ה-AI features שם יכולים להיות scheduling automation, price estimation, או customer communication. לדעת מה בדיוק עיצבה — ואיך התמודדה עם AI UX challenges — זה מה שמבדיל AI product designer מ"עיצבתי feature עם AI backend".
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "עיצבתי את ה-AI job scheduling feature — ה-AI מציע תזמון אופטימלי לטכנאים. האתגר: מנהלים לא סמכו על הצעות ה-AI כי לא הבינו למה. עיצבתי 'reasoning panel' שמסביר בשפה פשוטה: 'בחרתי ב-John כי הוא הכי קרוב ופנוי'. גם הוספתי 'override with reason' — כשמנהל דוחה הצעה, ה-AI לומד ומשפר."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "עיצבתי dashboard לאוטומציה של invoicing. ה-AI מזהה patterns ומציע חשבוניות אוטומטיות. זה חסך זמן למשתמשים." — מזכיר AI אבל לא מגיע לאתגרי trust ו-control.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "ה-AI הוא backend. אני עיצבתי את ה-UI שמציג את התוצאות. לא הייתי מעורבת בלוגיקה של ה-AI." — מפרידה עצמה מה-AI. לא AI product designer.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 2 — "Vibe coding" — מה זה אצלך בפועל</div>
+            רשמת "vibe coding" כ-skill. תסבירי לי מה זה אומר בפועל עבורך — מה בנית, עם איזה כלי, ומה היה ה-output?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> "Vibe coding" פירושו שימוש ב-AI לכתיבת קוד מבלי לדעת לתכנת. זה מרשים אם אכן בנתה דברים עם זה — prototype, tool, feature. אבל אם "vibe coding" אצלה זה "שיחקתי עם Base44" בלי לבנות כלום — זה less meaningful.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "בניתי עם Base44 ו-Claude prototype של scheduling flow מלא — עם data, logic, ו-UI. לקח לי 3 ימים. הצגתי אותו ל-PM ול-engineering כ-clickable demo לפני שהתחלנו development. זה קיצר את הdiscovery phase בשבועיים."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "בניתי כמה mockups עם Base44 לבדיקת flows. לא כלים מלאים." — מראה ניסיון, אבל לא builder mindset מלא.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "Vibe coding זה כשאני עובדת עם הflow בצורה אינטואיטיבית, בלי לתכנן יותר מדי." — לא הבינה את המושג. רשמה אותו בלי לדעת מה זה.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 3 — Amdocs: generative AI research</div>
+            ב-Amdocs רשמת "Researching &amp; designing generative AI technologies." מה בדיוק חקרת, ומה יצא מהמחקר הזה — feature שנשלח ל-production, design principles, משהו שניתן לראות?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> Amdocs היא חברת telco עם מערכות ענק. ה-AI שם עשוי להיות ברמת research ולא production. לדעת אם עבודת ה-AI שלה הגיעה ל-users אמיתיים — או נשארה ב-PPT — זה חשוב.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "חקרתי שימוש ב-generative AI ל-automated CRM notes — ה-AI מסכם שיחות שירות לקוחות. הגעתי ל-insight שסוכנים לא קראו את הסיכומים כי היו ארוכים. עיצבתי 3-bullet template שה-AI חייב לעמוד בו. זה הגיע ל-pilot עם לקוח telco אחד."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "עשינו research על genAI ב-CRM. לא הגיע ל-production בזמן שהייתי שם." — כנה, מראה exposure אבל לא output.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "עשינו workshops על genAI ודיברנו על אפשרויות. לא עיצבתי כלום ספציפי." — ה-AI experience ב-Amdocs הוא theoretical בלבד.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 4 — CRO background ו-data</div>
+            עבדת 3 שנים כ-CRO Manager ב-Investing.com. איך הרקע הזה משפיע על הדרך שבה את מעצבת היום — תני לי דוגמה ספציפית שבה data מה-CRO ימים שינה החלטת עיצוב.
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> ה-CRO background הוא asset ייחודי — אם היא מנצלת אותו. מי שמגיעה מ-CRO מביאה data thinking שרוב המעצבים לא מכירים. אם היא לא מחברת את זה לעיצוב — ה-background הוא לא relevant.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "מ-CRO למדתי שמה שנראה "ברור" עיצובית לא תמיד מניע behavior. ב-Workiz, עיצבתי CTA ירוק לאוטומציה של invoice — נראה טוב. A/B test הראה שמשתמשים לא לחצו כי חשבו שזה אוטומטי ולא דורש מהם action. שיניתי ל-outline button עם טקסט "Send now" — conversion עלה 18%."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "הרקע ב-CRO נתן לי sensitivity לdata. אני תמיד מסתכלת על metrics אחרי launch." — נכון אבל כללי.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "CRO זה עולם אחר. עכשיו אני עיצוב, ואני מסתמכת על UX research." — לא מנצלת את ה-asset הייחודי שלה.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 5 — עברית ו-fit תרבותי</div>
+            accessiBe היא חברה ישראלית. הרוב של התקשורת הפנימית היא בעברית. ציינת שעברית שלך ב-"conversational" — מה זה אומר בפועל? תוכלי לנהל design review, להציג עיצובים, ולהתווכח על החלטות — בעברית?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> שאלה ישירה על constraint מעשי. לא judgment — fact-finding.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "עברית היא לא שפת האם שלי אבל אני מבינה שיחות ויכולה לדבר. presentations ועיצוב — אעדיף לעשות באנגלית, אבל אני לא מתקשה לעקוב. ב-Workiz כולם עובדים בעברית ואני מסתדרת."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "עברית שלי בסיסית, יותר נוח לי באנגלית. מקווה שזה לא מגביל." — כנה. תלוי ב-team policy.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "אני לא מדברת עברית בכלל. אני מניחה שהצוות עובד באנגלית." — מצב שיכול להיות בעייתי בסביבה ישראלית.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="final-rec rec-possible">
+      <h3>🟡 המלצה: Possible Fit — דורש אימות חזק של AI depth</h3>
+      <p>Daria היא מועמדת מעניינת — היחידה שמזכירה AI פעמיים בתפקידים עצמם (לא רק בכלים), עם Vibe coding ו-Base44 ב-skills, ו-CRO background שנותן data mindset ייחודי. אבל ה-CV מאוד קצר בפירוט ה-AI — ואי-אפשר לדעת אם ה-AI experience אמיתי ועמוק או שטחי. גם עברית "conversational" היא constraint שחייב להיבחן.</p>
+      <ul>
+        <li><strong>חייבים לאמת:</strong> פיצ'ר AI ספציפי ב-Workiz — עם פירוט על decisions.</li>
+        <li><strong>חייבים לאמת:</strong> מה בנתה עם Base44 ו-Claude.</li>
+        <li><strong>חייבים לבדוק:</strong> עברית — האם מגבילה לעבודה בצוות ישראלי.</li>
+        <li><strong>חייבים לקבל:</strong> גישה לפורטפוליו לפני קידום.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ===== ADI BARKAN MAOR ===== -->
+<div class="candidate" id="adi">
+  <div class="candidate-header">
+    <div>
+      <div class="candidate-name">Adi Barkan Maor</div>
+      <div class="candidate-title">Product Designer · Optimove (אוג' 2025–נוכחי) | לשעבר Playtika</div>
+    </div>
+    <div class="badge fit-possible">🟡 Possible Fit — כלי AI חזקים, עומק דורש בדיקה</div>
+  </div>
+  <div class="candidate-body">
+
+    <div class="section">
+      <div class="section-title">ראיות CV ופורטפוליו שנעשה בהן שימוש</div>
+      <div class="portfolio-note">⚠️ הפורטפוליו (adibarkanm.com, סיסמה: adi1234) לא נגיש למערכת. הניתוח מתבסס על ה-CV בלבד.</div>
+      <div class="evidence-box">
+        <strong>שורות CV שנבחנו:</strong><br>
+        Optimove (אוג' 2025-נוכחי): B2B SaaS מורכב, data-heavy, "Integrated AI into the design workflow".<br>
+        Playtika (ספט' 2023-אוג' 2025): gaming, complex data products, design systems, workshops.<br>
+        Pitango (מאי 2022-ספט' 2023): VC firm — תפקיד Product Designer ב-VC? מעורפל.<br>
+        Skills: <strong>Claude Code, Figma Make, Lovable</strong>, Figma, Research, Design System, Pixel Perfect.<br>
+        השכלה: MA Clinical Neuropsychology (95 ממוצע), BA Behavioral Sciences (94.5), Netcraft Academy UX/UI (2022).<br>
+        נכנסה לעיצוב ב-2022 — כ-4 שנות ניסיון בלבד, אבל עם רקע אקדמי חזק.<br><br>
+        <strong>למה זה רלוונטי:</strong> ה-AI tool stack שלה מרשים (Claude Code, Figma Make, Lovable). Optimove הוא מוצר data-heavy ומורכב שמשתמש ב-AI. אבל "Integrated AI into the design workflow" — זה AI כ-workflow tool, לא בהכרח עיצוב של AI products.
+      </div>
+    </div>
+<div style="background:#e8f4fd;border:1px solid #90caf9;border-radius:8px;padding:16px 18px;font-size:0.87rem;line-height:1.75;margin-top:12px;">
+    <strong style="color:#1565c0;">📂 ממצאי פורטפוליו (adibarkanm.com):</strong><br>
+    <strong style="color:#155724;">🔼 Builder mindset מוכח — Claude Code לבניית frontend.</strong><br>
+    <strong>פרויקטים:</strong><br>
+    1. <strong>"Vibe Coding Dashboard | 2026"</strong> — <em>"Redesigned a modular dashboard and widget center, leveraging Vibe Coding with Claude Code to rapidly transform high-level design concepts into a fully functional frontend."</em> — זה case study של building בפועל עם Claude Code. לא מחשבות על AI — בנייה.<br>
+    2. "AB Testing | 2025" (Playtika) — data-heavy analytics dashboard לmobile gaming.<br>
+    3. "Campaign Tool 2.0 | 2025" (Playtika) — complex multi-persona tool.<br>
+    4. "Detector | 2025" — coming soon (כנראה פרויקט Optimove).<br>
+    <strong>מסקנה:</strong> ה-"Vibe Coding Dashboard" מאשר builder mindset אמיתי. היא לא רק "מכירה את הכלים" — היא בנתה frontend עובד. ה-concern על "AI כ-workflow tool" עדיין תקף — אבל עכשיו יש גם builder evidence.
+  </div>
+
+
+    <div class="section">
+      <div class="section-title">חששות מרכזיים</div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 1: "Integrated AI into the design workflow" — זה AI כ-tool עבורה, לא AI כ-product</div>
+        <p><strong>מה בדיוק לא ברור:</strong> ב-Optimove כתוב "Integrated AI into the design workflow to speed up iteration, refine solutions, and improve design-to-production accuracy." זה אומר שהיא השתמשה ב-AI לשפר את ה-process שלה — לא שעיצבה פיצ'רי AI. Optimove כן יש בה AI features (AI-powered segmentation, predictive analytics) — אבל ה-CV לא אומר שהיא עיצבה אותם.</p>
+        <p><strong>למה זה חשוב:</strong> יש הבדל מהותי בין "אני משתמשת ב-AI לעבוד מהר יותר" לבין "אני מעצבת ממשקים שבהם ה-AI הוא חלק מהחוויה". accessiBe צריכה את השנייה. הראשונה היא bonus, לא הבסיס.</p>
+        <p><strong>מה לאמת:</strong> האם ב-Optimove (או Playtika) היה feature שה-AI הוא חלק מה-UX — לא רק ב-workflow שלה? לשאול ספציפית: "עיצבת פיצ'ר שהמשתמש ראה תוצאה שה-AI ייצר? איך עיצבת את ה-trust?"</p>
+        <p><strong>מה יפיג:</strong> תיאור של feature שה-AI behavior גלוי למשתמש ועיצבה את ה-UX סביבו.</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 2: Pitango הוא VC — מה עשתה שם כ-Product Designer?</div>
+        <p><strong>מה בדיוק לא ברור:</strong> Pitango הוא קרן הון סיכון ישראלית. Product Designer ב-VC הוא תפקיד לא שגרתי — יכול להיות עיצוב לפלטפורמה הפנימית של הקרן, עבודה עם portfolio companies, או תפקיד משולב. ה-CV לא מפרט כלום על מה עשתה שם — רק "Product Designer, Pitango, מאי 2022-ספט' 2023".</p>
+        <p><strong>למה זה חשוב:</strong> אם הניסיון שם היה עיצוב לפלטפורמה פנימית קטנה — זה מאוד שונה מעיצוב מוצר SaaS לאלפי משתמשים. זה גם מקום שבו נכנסה לעיצוב ראשון, 3 חודשים אחרי ה-bootcamp.</p>
+        <p><strong>מה לאמת:</strong> לשאול מה בדיוק עיצבה ב-Pitango — מה המוצר, מי המשתמשים, כמה מורכב.</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 3: כניסה לעיצוב דרך bootcamp ב-2022 — רמת ה-seniority מהירה מדי?</div>
+        <p><strong>מה בדיוק לא ברור:</strong> Adi סיימה Netcraft Academy ב-2022, וב-2022 כבר הייתה Product Designer ב-Pitango. ב-2025 היא ב-Playtika ו-Optimove. זה career trajectory מהיר מאוד. הרקע האקדמי (Neuropsychology, Behavioral Sciences עם ממוצעים גבוהים) מרמז על intelligence גבוהה, אבל UX depth נצבר בניסיון — לא בquick progression.</p>
+        <p><strong>למה זה חשוב:</strong> seniority ב-accessiBe אומר לנהל ambiguity, לקבל החלטות ארכיטקטורה, ולהוביל discovery עצמאית. עם 4 שנות ניסיון, חלקן ב-VC ו-gaming — לא ברור שיש לה את ה-depth הזה.</p>
+        <p><strong>מה לאמת:</strong> לשאול על הפרויקט הכי מורכב שלה — כמה states, כמה edge cases, כמה stakeholders, ואיך ניהלה החלטות קשות.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">שאלות לשיחת טלפון</div>
+      <div class="questions">
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 1 — AI product vs AI workflow</div>
+            ב-Optimove כתבת שהשתמשת ב-AI לשיפור ה-design workflow שלך. האם ב-Optimove (או ב-Playtika) היה feature שהמשתמשים ראו תוצאה שה-AI ייצר? אם כן — מה ה-AI עשה, ומה עיצבת סביב ה-behavior שלו?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> שאלה שמבדילה בין שני סוגי AI experience: שימוש ב-AI כ-tool אישי (פחות relevant) לעומת עיצוב של AI-facing UX (מה שהתפקיד דורש).
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "ב-Optimove יש AI-powered segmentation — ה-AI מציע segments על בסיס behavior. עיצבתי את ה-'AI Suggested' badge ואת ה-explanation panel שמסביר את הלוגיקה. גם עיצבתי flow שבו marketer יכול לקחת AI segment ולשנות אותו — ו-AI מסביר מה ישתנה בביצועים כתוצאה."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "ב-Optimove יש AI analytics. עיצבתי dashboards שמציגים את התוצאות של ה-AI." — dashboard display, לא AI UX design.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "השתמשתי ב-Claude Code ו-Figma Make לייצר וריאציות מהר. זה שיפר את ה-workflow שלי." — מאשרת שה-AI הוא רק workflow tool, לא product design.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 2 — Lovable ו-Figma Make בפועל</div>
+            רשמת Lovable ו-Figma Make. תסבירי לי מה בנית עם כל אחד — פרוטוטייפ, כלי, flow — שמישהו אחר יכול לפתוח ולהשתמש בו.
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> Lovable הוא AI app builder שמאפשר לבנות apps עובדים בלי לכתוב קוד. Figma Make מאפשר ליצור עיצוב פרוגרמטי. אם היא בנתה prototype עובד עם Lovable — זה מרשים. אם "רשמתי את זה כי שמעתי עליו" — לא.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "עם Lovable בניתי MVP של internal tool ל-design QA ב-Playtika — tool שמשווה Figma specs ל-production screens. הצגתי אותו ל-engineering וזה הפך לחלק מה-review process. עם Figma Make בניתי component generator שמייצר variants אוטומטית לפי design tokens."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "בניתי כמה clickable prototypes עם Lovable לבדיקת flows. לא כלים מלאים." — מראה ניסיון בסיסי.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "לא הספקתי לשחק הרבה עם Lovable. זה בתכנית שלי." — רשמה כלים שלא השתמשה בהם.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 3 — Pitango: מה עיצבת ב-VC?</div>
+            Pitango הוא VC. מה עיצבת שם — מה המוצר, מי המשתמשים, ומה הייתה הבעיה הכי מורכבת שפתרת?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> ה-Pitango experience לא ברור בכלל. חייבים להבין אם מדובר בניסיון משמעותי (portfolio company tool, SaaS) או בניסיון מוגבל (internal VC platform קטן).
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "ב-Pitango עיצבתי portfolio management platform — tool שה-VCs השתמשו בו לניהול deals, KPIs, ו-board meetings. המשתמשים היו ה-partners עצמם. הייתה לי אחריות מלאה — מ-discovery ועד launch — עם 3 stakeholders שלכל אחד דרישות שונות."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "עיצבתי website ו-brand materials ל-Pitango. לא product SaaS." — חושפת שזה לא היה product design experience אמיתי.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "עיצבתי כמה עמודים ו-presentations. זה היה בתחילת הקריירה שלי." — הניסיון הראשון שלה מ-bootcamp היה graphic/marketing, לא product design.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 4 — Neuropsychology ו-AI</div>
+            יש לך MA ב-Clinical Neuropsychology עם ממוצע 95. איך הרקע הזה משפיע ספציפית על הדרך שבה את מעצבת ממשקי AI — לא בכלל, אלא דוגמה אחת.
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> Neuropsychology ו-AI UX הם שילוב אפשרי מרשים — הבנה של cognitive load, decision-making, attention. אם היא מחברת את זה לעיצוב ממשי — זה differentiator חזק.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "מה שלמדתי על cognitive overload ועל ה-anchoring effect שינה את הגישה שלי ל-AI recommendations. אנשים מקבלים ה-anchor הראשון שה-AI מציע ולא חושבים ביקורתית. לכן ב-Optimove עיצבתי שה-AI מציג 3 options — לא 1 — ומסמן באיזה 'level of confidence' כדי לאלץ שיפוט."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "הרקע עוזר לי להבין cognitive load ולפשט ממשקים." — נכון אבל כללי.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "ה-MA בנוירופסיכולוגיה לא קשור ישירות לעיצוב. זה רקע שעשיתי לפני." — לא מנצלת את ה-asset הייחודי.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 5 — עצמאות ב-discovery</div>
+            ב-accessiBe תצטרכי לקחת brief עמום ולתרגם אותו לפיצ'ר מוגדר. ב-Playtika או Optimove — תאר לי פעם שבה היה לך brief ממש עמום, ואת עצמך הגדרת את הבעיה, את ה-scope, ואת הפתרון — ללא שמישהו ניהל אותך.
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> בודק עצמאות ו-discovery depth. Senior designer ב-accessiBe לא תמיד יקבל spec מוכן — לפעמים רק "שפר את ה-X" ועליה להבין מה זה אומר.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "ב-Playtika קיבלתי 'שפר את ה-retention flow'. עשיתי 8 user interviews, ניתחתי analytics, הגדרתי שהבעיה היא onboarding — לא retention. הצגתי את זה ל-CPO עם data ושכנעתי לשנות scope. זה לקח 3 שבועות אבל ה-solution היה נכון."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "קיבלתי brief לא ברור ועשיתי research כדי להבין מה המשתמשים צריכים." — כללי, לא מראה ownership.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "בדרך כלל ה-PM נותן spec מפורט ואני מעצבת. אם לא ברור — שואלת." — לא עצמאית מספיק.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="final-rec rec-possible">
+      <h3>🟡 המלצה: Possible Fit — AI tools חזקים, אבל AI product depth לא מוכח</h3>
+      <p>Adi מציגה tool stack מרשים (Claude Code, Figma Make, Lovable) ורקע אקדמי חזק (Neuropsychology). Optimove הוא מוצר מורכב ורלוונטי. אבל ה-AI experience ב-CV מוצג כ-workflow tool — לא כ-product design. Pitango עמום, ורמת ה-seniority בקריירה של 4 שנות עיצוב (שמתחילה ב-bootcamp) עדיין לא מוכחת.</p>
+      <ul>
+        <li><strong>חייבים לאמת:</strong> האם עיצבה AI features שמשתמשים ראו — לא רק השתמשה ב-AI לעיצוב.</li>
+        <li><strong>חייבים לאמת:</strong> מה בנתה עם Lovable ו-Figma Make בפועל.</li>
+        <li><strong>חייבים להבין:</strong> מה עשתה ב-Pitango.</li>
+        <li><strong>חייבים לקבל:</strong> גישה לפורטפוליו (adibarkanm.com, adi1234) לפני קידום.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ===== ADELE SHTEINMAN ===== -->
+<div class="candidate" id="adele">
+  <div class="candidate-header">
+    <div>
+      <div class="candidate-name">Adele Shteinman</div>
+      <div class="candidate-title">Senior Product Designer · Guesty B2B SaaS (דצ' 2023–נוכחי)</div>
+    </div>
+    <div class="badge fit-strong">✅ Strong Fit — לאמת ownership ו-AI depth</div>
+  </div>
+  <div class="candidate-body">
+
+    <div class="section">
+      <div class="section-title">ראיות CV ופורטפוליו שנעשה בהן שימוש</div>
+      <div class="portfolio-note">⚠️ הפורטפוליו (adele.shteinman.com) לא נגיש למערכת. הניתוח מתבסס על ה-CV בלבד — שהוא בעצמו עשיר ומפורט.</div>
+      <div class="evidence-box">
+        <strong>שורות CV שנבחנו:</strong><br>
+        Guesty (דצ' 2023-נוכחי): "Owning end-to-end product design of AI-powered communication and automation systems".<br>
+        מטריקות ספציפיות: ~30% הפחתת manual handling, ~40% אימוץ AI, ~40% הפחתת זמן תגובה.<br>
+        "Translating complex AI behavior into clear, controllable user interactions" — זה בדיוק מה שהתפקיד דורש.<br>
+        "Automated replies and smart workflows" — AI communication automation.<br>
+        Tools: Figma, Miro, Protopie, Principle, Claude, Google Stitch, <strong>Figma Make, Cursor, Lovable</strong> — רשימה מלאה ומרשימה.<br>
+        Education includes: "Front-end developer" (Practicum by Yandex, 2020) — builder background.<br>
+        Stay (דצ' 2021-יוני 2023): e-commerce/healthtech, purchase decisions, conversion.<br>
+        ⚠️ Muscle and Motion (יוני-דצ' 2023): 6 חודשים בלבד.<br><br>
+        <strong>למה זה רלוונטי:</strong> Adele היא המועמדת עם הסיפור ה-AI הכי מפורט ברשימה כולה — מטריקות ספציפיות, תיאור ברור של automation systems, ו-tool stack שמכסה גם design וגם builder tools. זה מה שצריך לאמת.
+      </div>
+    </div>
+<div style="background:#e8f4fd;border:1px solid #90caf9;border-radius:8px;padding:16px 18px;font-size:0.87rem;line-height:1.75;margin-top:12px;">
+    <strong style="color:#1565c0;">📂 ממצאי פורטפוליו (adeleshteinman.com):</strong><br>
+    <strong style="color:#155724;">✅ הערכת Strong Fit מאושרת ומחוזקת.</strong><br>
+    <strong>פרויקטים:</strong> Guest Upsells, <strong>Inbox: ReplyAI</strong>, Guest App (coming soon).<br>
+    <strong>ReplyAI case study — ממצאים:</strong><br>
+    — <em>"Our UX vision and company AI orientation are new concepts for Guesty. This shift is essential for successfully building a robust, multi-phase, long-term product plan."</em> — היא לא רק עיצבה feature, היא עיצבה את ה-AI strategy של החברה.<br>
+    — Research methodology: First-hand interviews, Data Analysis, PFRs, LDS tickets, Wide stakeholders (Sales, Operations), PM inputs, Market Research — עומק research אמיתי.<br>
+    <strong>ציטוטי משתמשים אמיתיים על AI trust ו-control:</strong><br>
+    — <em>"I wish AI could handle routine questions but I just don't trust it to understand the context"</em><br>
+    — <em>"ReplyAI would be much more accurate if it could learn from our past messages"</em><br>
+    — <em>"We're considering other partners because we want more control over the knowledge base"</em><br>
+    — <em>"You still have to read through everything the AI suggests, since it isn't perfect yet"</em><br>
+    <strong>Key insight שגרמה לה לבנות:</strong> <em>"PMCs should only handle messages manually when they require real attention, not wifi password."</em><br>
+    <strong>מסקנה:</strong> ReplyAI הוא case study מאוד חזק עם research אמיתי על AI trust. Strong Fit — מומלץ להמשיך מהר.
+  </div>
+
+
+    <div class="section">
+      <div class="section-title">חששות מרכזיים</div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 1: האם המטריקות (30%, 40%, 40%) הן תוצאות שהיא הובילה, או תוצאות שהוקצו לה?</div>
+        <p><strong>מה בדיוק לא ברור:</strong> ה-CV מציין מספרים יפים: ~30% הפחתת manual handling, ~40% AI adoption, ~40% response time reduction. אבל "designing automation systems, reducing manual handling by ~30%" יכול להיות: (א) היא עיצבה את ה-feature ומדדה את ה-impact — מרשים. (ב) היא עיצבה feature ומישהו אחר מדד ואמר לה שזה 30% — סביר. (ג) כל הצוות עבד על זה וה-30% הוקצה לה רטרואקטיבית — פחות ייחודי.</p>
+        <p><strong>למה זה חשוב:</strong> accessiBe מחפשת מישהי שמסוגלת לאמוד impact של עיצוב ו-ownership מלאה. הבדל בין "הייתי חלק מצוות שהשיג" לבין "הובלתי ומדדתי" הוא קריטי.</p>
+        <p><strong>מה לאמת:</strong> לשאול: "ה-40% AI adoption — איך מדדת אותו? מי הגדיר את ה-metric? איך ידעת שה-design improvements שלך הם שגרמו לשיפור?"</p>
+        <p><strong>מה יפיג:</strong> אם תוכל לתאר את ה-measurement process — אילו metrics נבדקו, באיזה tool (Amplitude? FullStory?), ואיך בדלו את ה-impact של העיצוב מגורמים אחרים.</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 2: רוב הניסיון שלה לפני Guesty הוא 6-18 חודשים בכל מקום — לא ניסיון ארוך</div>
+        <p><strong>מה בדיוק לא ברור:</strong> Muscle and Motion — 6 חודשים. Stay — 18 חודשים. Spark/Internship — 6 חודשים. Ads Gate (Russia) — שנה. רק Guesty (שנה וחצי) ואולי Stay מראים stay-time משמעותי. המסקבות: האם היא אחרי כל כניסה מחפשת הזדמנות טובה יותר? האם היא עדיין בשלה לתפקיד ארוך-טווח?</p>
+        <p><strong>למה זה חשוב:</strong> accessiBe רוצה מישהי שתישאר ותבנה — לא "jumping" בין תפקידים כל שנה.</p>
+        <p><strong>מה לאמת:</strong> לשאול למה עזבה כל מקום, ומה עצר אותה מלהישאר ב-Stay, Muscle and Motion. לשאול מה רמת ה-satisfaction שלה ב-Guesty.</p>
+        <p><strong>מה יפיג:</strong> הסברים הגיוניים (startup נסגר, שינוי כיוון חברה) עם הוכחה שהיא engaged ב-Guesty כבר 18 חודשים ורוצה להמשיך לבנות.</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 3: Front-end developer background — כמה זה אמיתי ומה משמעותו</div>
+        <p><strong>מה בדיוק לא ברור:</strong> Adele עשתה "Front-end developer" course ב-Practicum by Yandex (2020). זה יכול להיות: (א) קורס HTML/CSS בסיסי. (ב) ניסיון אמיתי לכתוב React/JS. אם היא יכולה לכתוב קוד בפועל — בשילוב עם Cursor ו-Lovable — זה builder מאוד חזק. אם זה קורס בסיסי שלא השתמשה בו — פחות.</p>
+        <p><strong>מה לאמת:</strong> לשאול "מה כתבת לאחרונה בקוד — HTML, JavaScript, CSS? ועם Cursor — מה בנית?"</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">שאלות לשיחת טלפון</div>
+      <div class="questions">
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 1 — ה-automated replies: מה בדיוק עיצבת</div>
+            ב-Guesty עיצבת automated replies ו-smart workflows. תסבירי לי: מה ה-AI עושה ספציפית כשמישהו שולח הודעה — מה ה-AI מחליט, מה הנציג רואה, מה הוא שולט בו, ומה קורה כשה-AI לא בטוח מה לענות?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> זו השאלה המרכזית. Guesty היא communication platform ל-property managers. ה-automated replies feature הוא ה-AI story שלה. אם היא באמת owned אותו, היא תוכל לתאר אותו בעין עצומה — כל state, כל edge case, כל decision.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "ה-AI מנתח הודעות נכנסות ומסווג אותן: 'בטוח לענות אוטומטית', 'צריך review', 'לא מבין'. עיצבתי inbox שמציג כל הודעה עם confidence level. בטוח — נשלח אוטומטית עם timestamp. Review — מוצג ל-agent עם ה-draft + explanation. Unsure — מסומן עם 'AI didn't understand' ו-escalation. גם עיצבתי 'override library' שבו הnager מלמד את ה-AI תשובות מותאמות לנכסים שלו."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "עיצבתי inbox שבו ה-AI מציע תשובות ומנהל יכול לשלוח או לערוך. יש indicators למה ה-AI הציע." — מראה הבנה בסיסית, אבל לא depth של edge cases.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "ה-AI עונה אוטומטית. עיצבתי את ה-UI של ה-inbox. ה-AI logic הוא engineering." — מפרידה עצמה מ-AI behavior. לא owned את זה.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 2 — המטריקות: איך מדדת?</div>
+            ציינת ~40% AI adoption ו-~30% הפחתת manual handling. תסבירי לי: מי הגדיר את ה-metrics האלה, באיזה tool מדדת אותם, ואיך ידעת שה-design שלך — ולא גורם אחר כמו שינוי ב-product או training — הוא שהוביל לשיפור?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> designer שמציגה מטריקות בלי להבין איך מדדו אותן — זה red flag. designer שיכולה להסביר measurement, attribution, ו-causality — זה מרשים.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "מדדנו AI adoption ב-Amplitude — אחוז conversations שנסגרו ללא intervention ידנית. לפני launch: 0%. 3 חודשים אחרי: 40%. הפחתת response time מדדנו מה-Guesty backend logs. Attribution? לא isolated A/B test — אבל השינוי חפף launch של ה-feature ולא היו שינויים אחרים באותה תקופה. סייג את זה בדוח."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "ה-data team מדד ב-Amplitude. ה-AI adoption עלה אחרי שעיצבנו את ה-onboarding מחדש." — מראה שהייתה מעורבת, לא שהובילה את ה-measurement.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "ה-PM אמר לי שהמספרים עלו. אני לא הייתי מעורבת ישירות ב-analytics." — המטריקות הן decoration ב-CV, לא ידע אמיתי.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 3 — trust design</div>
+            ציינת "translating complex AI behavior into clear, controllable user interactions." תני לי דוגמה ספציפית לממשק שעיצבת — לא בשפה כללית — שבו המשתמש צריך לסמוך על תשובת ה-AI. מה גרם לחוסר אמון, ומה עיצבת כדי לבנות trust?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> Trust design הוא אחד האתגרים הייחודיים ל-AI UX. אם היא מסוגלת לתאר trust-building mechanism ספציפי — עם decision rationale — זה מוכיח שהיא מבינה את ה-core challenge.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "בשלב ה-alpha, property managers לא שלחו תשובות ה-AI כלל — אפס adoption. מ-user interviews הבנתי שהם לא מאמינים שה-AI 'מכיר' את הנכס שלהם. פתרון: עיצבתי 'property context preview' — מציג ל-manager מה ה-AI יודע על הנכס לפני שהוא שולח. זה בנה אמון כי הם ראו שה-AI 'מבין'. Adoption קפץ מ-0% ל-18% בשבועיים."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "הוספתי הסברים ל-AI responses שמראים למה ה-AI בחר בתשובה הזו. זה עזר למשתמשים לסמוך." — נכון, אבל לא מגיע לרמת insight ו-iteration.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "עיצבתי UI נקי ועקבי. trust מגיע מ-good design." — לא מבינה ש-trust ב-AI הוא נושא נפרד מ-visual quality.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 4 — Cursor ו-Lovable בפועל</div>
+            ב-skills שלך: Cursor ו-Lovable. מה בנית עם כל אחד מהם שמישהו אחר יכול לפתוח ולהפעיל? לא mockup — דבר שעובד.
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> מאמתת את ה-builder mindset. Adele גם עשתה front-end developer course — אם היא מחברת את זה ל-Cursor ו-Lovable, היא יכולה לבנות prototypes עובדים, לא רק mockups.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "עם Lovable בניתי clickable demo של automated inbox flow לפני שה-engineering התחיל — כולל ה-AI confidence indicators בפועל. עם Cursor כתבתי React component קטן לבדיקת animation. הצגתי את ה-Lovable demo ל-stakeholders ב-discovery phase — זה שכנע אותם לאשר את ה-scope."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "השתמשתי ב-Cursor לכתיבת code snippets לבדיקות. Lovable לprototypes בסיסיים." — יש ניסיון, לא עמוק.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "רשמתי אותם כי אני מכירה אותם. לא בניתי כלום ספציפי." — לא builder.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 5 — מה ישאיר אותה ב-accessiBe</div>
+            עברת כמה תפקידים קצרים לפני Guesty. מה שגרם לך לעבור בכל פעם, ומה יגרום לך להישאר ב-accessiBe לאורך זמן?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> בודק commitment ו-fit ל-accessiBe. מי שמבינה מה גרם לה לעזוב בעבר ומה היא מחפשת — ויש match — זה signal חיובי.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה אידיאלית</h4>
+              "Muscle and Motion הייתה הזדמנות לא מתאימה — הבנתי שמחפשת product מורכב יותר. Stay סגרה funding round. Guesty היא הכי רלוונטית שעבדתי בה — AI ו-B2B. accessiBe מעניינת כי accessibility + AI זה unique challenge שאני רוצה לבנות לאורך זמן, לא לנסות."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "חיפשתי את המקום הנכון. accessiBe נראית מעניינת ורלוונטית." — כנה אבל לא מראה thinking עמוק.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "אני מוכנה לנסות. אם זה יסתדר — אשאר." — ambivalent. לא committed.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="final-rec rec-strong">
+      <h3>✅ המלצה: Strong Fit — לאמת ownership ו-metrics depth</h3>
+      <p>Adele היא המועמדת הכי חזקה ברשימה מבחינת AI product design. ה-Guesty story מדויק, מפורט, ומלא ב-relevant vocabulary — automated replies, smart workflows, trust UX, adoption metrics. ה-tool stack מלא (Figma Make, Cursor, Lovable, Claude). קורס front-end developer מרמז על builder background. המטריקות שמציגה (30-40%) אם יאומתו — מראות ownership אמיתי.</p>
+      <ul>
+        <li><strong>חייבים לאמת:</strong> ownership על ה-AI features — לא רק עיצוב ה-UI אלא שהייתה responsible על ה-AI UX decisions.</li>
+        <li><strong>חייבים לאמת:</strong> המטריקות — איך נמדדו ומה חלקה בהן.</li>
+        <li><strong>חייבים לאמת:</strong> מה בנתה עם Lovable/Cursor בפועל.</li>
+        <li><strong>חייבים לקבל:</strong> גישה לפורטפוליו (adele.shteinman.com) לפני קידום.</li>
+        <li>אם ה-שיחה מאמתת את ה-ownership — להמשיך מהר. זו המועמדת הכי aligned לתפקיד.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ===== ETI GERSHFELD ===== -->
+<div class="candidate" id="eti">
+  <div class="candidate-header">
+    <div>
+      <div class="candidate-name">Eti Gershfeld</div>
+      <div class="candidate-title">Senior Visual Designer · Freelance (NovoDia, Artlist) | לשעבר FIRMA Business Design</div>
+    </div>
+    <div class="badge fit-no">🔴 Not Recommended for this Role</div>
+  </div>
+  <div class="candidate-body">
+
+    <div class="section">
+      <div class="section-title">ראיות CV ופורטפוליו שנעשה בהן שימוש</div>
+      <div class="portfolio-note">⚠️ הפורטפוליו (etigersh.framer.website, סיסמה: EtiGersh) לא נגיש למערכת. הניתוח מתבסס על ה-CV בלבד.</div>
+      <div class="evidence-box">
+        <strong>שורות CV שנבחנו:</strong><br>
+        כותרת CV: <em>"Senior Visual Designer"</em> — לא Senior Product Designer.<br>
+        כותרת עצמית: <em>"Brand and product designer bridging UX/UI and marketing"</em>.<br>
+        תפקיד נוכחי: Freelance (NovoDia, Artlist) — Brand &amp; Marketing Designer (2024-נוכחי).<br>
+        לשעבר: FIRMA. Business Design — Brand &amp; Product Designer (2022-2024).<br>
+        לשעבר: Dan Alexander &amp; Co. — Marketing Designer (2021-2022).<br>
+        AI tools ברשימה: <strong>MidJourney, ChatGPT, Claude, Perplexity, Leonardo</strong> — כלים גנרטיביים לתוכן ויזואלי, לא כלי AI לעיצוב מוצר.<br>
+        השכלה: Bezalel B.Des Visual Communication (2017-2021), NetCraft Academy UX/UI (2022).<br>
+        אין ב-CV מוצר SaaS אחד, ממשק B2B אחד, פיצ'ר AI אחד שעיצבה לשימוש user.<br><br>
+        <strong>למה זה קריטי:</strong> Eti היא מעצבת ויזואלית ומיתוגית חזקה — אבל זה תחום שונה לחלוטין מ-Senior Product Designer AI-first. ה-gap הוא יסודי.
+      </div>
+    </div>
+<div style="background:#e8f4fd;border:1px solid #90caf9;border-radius:8px;padding:16px 18px;font-size:0.87rem;line-height:1.75;margin-top:12px;">
+    <strong style="color:#1565c0;">📂 ממצאי פורטפוליו (etigersh.framer.website, סיסמה: EtiGersh):</strong><br>
+    <strong style="color:#721c24;">❌ הערכת Not Recommended מאושרת לחלוטין.</strong><br>
+    <strong>פרויקטים:</strong> Novodia (UX UI), Artlist Studio (Marketing + UX UI), <em>AI Music</em> (Marketing & Brand Design), Plan B (Branding + UX UI), Fox Home (Branding + Package Design), SEO Models (UX UI).<br>
+    <strong>ה-"AI Music" project:</strong> זה <em>marketing design</em> עבור מוצר AI music — לא עיצוב ממשק AI. שפת העיצוב היא brand + marketing, לא product UX.<br>
+    <strong>תיאור עצמי:</strong> <em>"Hello, I'm a product designer with a strong focus on brand and marketing"</em> — היא עצמה מציבה את ה-brand focus ראשון.<br>
+    <strong>לא נמצא:</strong> אף פרויקט B2B SaaS, אף פיצ'ר AI, אף user flow complex, אף case study עם research methodology.<br>
+    <strong>מסקנה:</strong> Visual/brand designer מוכשרת. לא fit לתפקיד Senior Product Designer AI-first.
+  </div>
+
+
+    <div class="section">
+      <div class="section-title">חששות מרכזיים</div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 1: היא Senior Visual Designer — לא Senior Product Designer</div>
+        <p><strong>מה בדיוק לא ברור:</strong> כותרת ה-CV היא "Senior Visual Designer". הניסיון שלה הוא ב-brand design, marketing design, visual systems, ו-branding. FIRMA הוא "business design" — שזה branding ל-businesses. ה-Freelance הוא עבור NovoDia ו-Artlist — שניהם clients של brand work. אין ב-CV ניסיון בעיצוב product SaaS, user flows, task completion, B2B complexity, או AI features.</p>
+        <p><strong>למה זה חשוב:</strong> Visual design ו-product design הם מקצועות שונים. Visual designer יצור עבודה יפה. Product designer יפתור בעיות משתמש, יעצב systems, ויבנה flows. accessiBe צריכה את השנייה — עם AI on top. Eti לא מראה ניסיון בבסיס של product design, לפני שבכלל מגיעים ל-AI.</p>
+        <p><strong>מה לאמת:</strong> האם עיצבה פעם app workflow מלא — login עד task completion — עם research שמאחורי ההחלטות?</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 2: כלי ה-AI שלה הם כלים גנרטיביים-ויזואליים, לא כלי product design</div>
+        <p><strong>מה בדיוק לא ברור:</strong> רשימת ה-AI tools שלה: MidJourney, ChatGPT, Claude, Perplexity, Leonardo. MidJourney ו-Leonardo הם כלי image generation — מרשים לvisual designers, לא רלוונטים ל-product design. ChatGPT ו-Claude כנראה ל-copywriting. Perplexity לresearch. אין Cursor, אין Figma Make, אין Base44, אין Claude Code, אין Lovable.</p>
+        <p><strong>למה זה חשוב:</strong> ה-AI tools של Eti הם כלי creator, לא כלי product builder. "אני משתמשת ב-AI" ב-visual design context זה שונה לחלוטין מ-"אני מעצבת AI products" ו-"אני בונה עם AI".</p>
+      </div>
+
+      <div class="concern">
+        <div class="concern-title">חשש 3: קורס UX/UI מ-2022 — לא מחליף ניסיון product design</div>
+        <p><strong>מה בדיוק לא ברור:</strong> הכניסה שלה ל-"product" היא NetCraft Academy UX/UI ב-2022. אבל מאז: FIRMA (brand design) ו-Freelance (brand/marketing). כלומר עשתה קורס UX, ואז חזרה לעבוד ב-brand. ה-UX course לא תורגם לניסיון product בפועל.</p>
+        <p><strong>מה זה אומר:</strong> accessiBe לא מחפשת מישהי שיודעת לצייר UI. הם מחפשים מישהי שמבינה למה users עושים מה שהם עושים, ויודעת לתרגם את זה לממשק AI מורכב.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">שאלות לשיחת טלפון</div>
+      <p style="color:#7a1a1a; font-size:0.87rem; margin-bottom:16px;">⚠️ הערה לרוקרת: המלצנו לא להמשיך עם Eti. אם בכל זאת מתקיימת שיחה — השאלות האלה ייתנו תמונה ברורה מאוד.</p>
+      <div class="questions">
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 1 — הבדל בין brand לproduct</div>
+            כותרת ה-CV שלך היא "Senior Visual Designer." אנחנו מחפשים Senior Product Designer שמעצב ממשקים לאלפי users ב-B2B SaaS. מה לדעתך ההבדל בין מה שאת עושה היום לבין מה שהתפקיד הזה דורש?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> מודעות עצמית. אם היא מבינה את ההבדל ויש לה תשובה מוצקה שמסבירה למה היא fit — כדאי להקשיב. אם לא — זה מאשר שה-gap גדול.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה שתציל את המועמדות</h4>
+              "ב-FIRMA עיצבתי product features ל-B2B clients — לא רק branding. יש לי case studies של UX flows מלאים שעשיתי שם. אני יודעת שהtitle שלי הוא visual, אבל העבודה הייתה product. הנה דוגמה ספציפית."
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "Product design זה יותר UX ו-user flows. אני בעיקר ב-visual side אבל למדתי UX." — כנה. לא מספיקה.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "אני חושבת שvisual design ו-product design הם מאוד קרובים. design is design." — לא מבינה את ההבדל. לא fit.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">
+            <div class="question-num">שאלה 2 — AI product design understanding</div>
+            אם מחר תקבלי brief לעצב feature שה-AI מנתח נגישות של אתרים ומציג דוח למשתמשים — מה הם שלושת האתגרים העיצוביים הייחודיים שנובעים מכך שה-backend הוא AI (ולא logic פשוט)?
+          </div>
+          <div class="why-we-ask">
+            <strong>למה שואלים:</strong> מבחן חשיבה בסיסי על AI UX. מי שמכיר את התחום ידבר על false positives, confidence, transparency. מי שלא — ידבר על UI כללי.
+          </div>
+          <div class="answer-grid">
+            <div class="answer-col ideal">
+              <h4>✅ תשובה שתציל</h4>
+              "ה-AI יכול לטעות — אז צריך לעצב מנגנון שה-user יכול לדווח שגיאה. גם צריך לעצב transparency — למה ה-AI חשב שיש בעיה. וגם confidence level — לא כל בעיה שווה." — מראה הבנה אמיתית.
+            </div>
+            <div class="answer-col acceptable">
+              <h4>⚠️ תשובה סבירה</h4>
+              "חשוב שהדוח יהיה ברור ונגיש. ה-AI output צריך להיות מוצג בצורה יפה." — מתמקדת ב-visual, לא ב-AI UX challenges.
+            </div>
+            <div class="answer-col redflag">
+              <h4>🚩 תשובה שמדאיגה</h4>
+              "אני אעצב דוח יפה וברור עם hierarchy טוב ו-color coding." — מתייחסת לזה כ-infographic task. לא AI UX thinking.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="final-rec rec-no">
+      <h3>🔴 המלצה: Not Recommended for this Role — אושר בפורטפוליו</h3>
+      <p>Eti היא מעצבת ויזואלית מוכשרת עם רקע חזק ב-brand design ו-visual systems. אבל התפקיד ב-accessiBe דורש Senior Product Designer שמעצב AI features ב-SaaS — ו-Eti לא מציגה ניסיון ב-product design, ב-B2B SaaS, ב-AI UX, או ב-builder tools רלוונטיים. ה-gap הוא יסודי ולא ניתן לגשר עליו בשיחת טלפון.</p>
+      <ul>
+        <li>לא לקדם לשלב הבא ללא עדות ספציפית ל-product design experience משמעותי.</li>
+        <li>אם accessiBe מחפשת בעתיד Visual/Brand Designer — Eti יכולה להיות מועמדת חזקה.</li>
+        <li>להסביר לה בנימוס שהתפקיד הוא product, לא visual/brand.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- SUMMARY TABLE -->
+<div style="background:#fff; border-radius:12px; margin-bottom:40px; padding:28px 36px; box-shadow:0 2px 12px rgba(0,0,0,0.07);">
+  <h2 style="font-size:1.2rem; font-weight:800; margin-bottom:20px; color:#1a1a2e; border-right:4px solid #1a1a2e; padding-right:12px;">סיכום המלצות — לפי עדיפות</h2>
+  <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+    <thead>
+      <tr style="background:#1a1a2e; color:#fff;">
+        <th style="padding:12px 16px; text-align:right; font-weight:700;">מועמד/ת</th>
+        <th style="padding:12px 16px; text-align:right; font-weight:700;">המלצה</th>
+        <th style="padding:12px 16px; text-align:right; font-weight:700;">חוזקה מרכזית</th>
+        <th style="padding:12px 16px; text-align:right; font-weight:700;">סיכון מרכזי</th>
+        <th style="padding:12px 16px; text-align:right; font-weight:700;">מה לאמת קודם</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background:#d4edda;">
+        <td style="padding:12px 16px; font-weight:700;">Adele Shteinman</td>
+        <td style="padding:12px 16px; font-weight:700; color:#155724;">✅ Strong Fit</td>
+        <td style="padding:12px 16px;">AI automation story מפורט, מטריקות, Guesty B2B SaaS, tool stack מלא</td>
+        <td style="padding:12px 16px;">ownership על המטריקות? תפקידים קצרים בעבר</td>
+        <td style="padding:12px 16px;">פרטי ה-AI UX decisions ב-Guesty + גישה לפורטפוליו</td>
+      </tr>
+      <tr style="background:#fff3cd;">
+        <td style="padding:12px 16px; font-weight:700;">David Spivak</td>
+        <td style="padding:12px 16px; font-weight:700; color:#856404;">🟡 Possible Fit ↑</td>
+        <td style="padding:12px 16px;">MSc + IBM award, B2B SaaS מורכב, accessibility שמשלים accessiBe</td>
+        <td style="padding:12px 16px;">AI experience לא מוכח, positioning לא AI-first</td>
+        <td style="padding:12px 16px;">פיצ'ר AI ספציפי שעיצב + מה בנה עם Cursor/Claude Code</td>
+      </tr>
+      <tr style="background:#fff3cd;">
+        <td style="padding:12px 16px; font-weight:700;">Katherine Chaleff</td>
+        <td style="padding:12px 16px; font-weight:700; color:#856404;">🟡 Possible-Strong ↑</td>
+        <td style="padding:12px 16px;">AI tool stack מרשים, founding designer AI app, HCI academic background</td>
+        <td style="padding:12px 16px;">seniority לא מוכח, ניסיון מסחרי קצר, Similarweb = Practicum?</td>
+        <td style="padding:12px 16px;">NotAZombie Dating — לראות המוצר + פורטפוליו (brains25)</td>
+      </tr>
+      <tr style="background:#fff3cd;">
+        <td style="padding:12px 16px; font-weight:700;">Daria Landa</td>
+        <td style="padding:12px 16px; font-weight:700; color:#856404;">🟡 Possible Fit</td>
+        <td style="padding:12px 16px;">AI ב-CV בתפקידים ישירות, vibe coding, CRO data background</td>
+        <td style="padding:12px 16px;">AI depth לא ידוע, עברית conversational, קריירת עיצוב קצרה יחסית</td>
+        <td style="padding:12px 16px;">פיצ'ר AI ספציפי ב-Workiz + מה בנתה עם Base44</td>
+      </tr>
+      <tr style="background:#fff3cd;">
+        <td style="padding:12px 16px; font-weight:700;">Adi Barkan Maor</td>
+        <td style="padding:12px 16px; font-weight:700; color:#856404;">🟡 Possible Fit</td>
+        <td style="padding:12px 16px;">Claude Code, Figma Make, Lovable, Neuropsychology background, Optimove data-heavy</td>
+        <td style="padding:12px 16px;">AI כ-workflow tool לא product design, Pitango לא ברור, 4 שנות עיצוב בלבד</td>
+        <td style="padding:12px 16px;">AI product feature ספציפי + גישה לפורטפוליו (adi1234)</td>
+      </tr>
+      <tr style="background:#ffe0b2;">
+        <td style="padding:12px 16px; font-weight:700;">Malki Wiegner</td>
+        <td style="padding:12px 16px; font-weight:700; color:#bf360c;">⚠️ Risky Fit</td>
+        <td style="padding:12px 16px;">design systems, 4 שנות leadership, Spot by NetApp</td>
+        <td style="padding:12px 16px;">Team Lead 4+ שנים, אין כלי AI ב-CV, לא ברור שמעצבת ידנית</td>
+        <td style="padding:12px 16px;">כמה שעות בפועל ב-Figma + כלי AI שמשתמשת בהם + פורטפוליו</td>
+      </tr>
+      <tr style="background:#f8d7da;">
+        <td style="padding:12px 16px; font-weight:700;">Maayan Nuna Lazarovich</td>
+        <td style="padding:12px 16px; font-weight:700; color:#721c24;">🔴 Not Recommended</td>
+        <td style="padding:12px 16px;">design systems חזקים, Elementor, ניסיון team leadership</td>
+        <td style="padding:12px 16px;">אפס AI בכל ה-CV — לא כלים, לא פרויקטים, לא ניסוח</td>
+        <td style="padding:12px 16px;">אין צורך בשיחה ללא אימות מקדים ל-AI usage כלשהו</td>
+      </tr>
+      <tr style="background:#f8d7da;">
+        <td style="padding:12px 16px; font-weight:700;">Eti Gershfeld</td>
+        <td style="padding:12px 16px; font-weight:700; color:#721c24;">🔴 Not Recommended</td>
+        <td style="padding:12px 16px;">visual craft חזק, brand systems, Bezalel background</td>
+        <td style="padding:12px 16px;">Visual Designer לא Product Designer, אין B2B SaaS, AI tools הם image gen בלבד</td>
+        <td style="padding:12px 16px;">לא לקדם — gap יסודי</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</div><!-- end main -->
+</body>
+</html>
